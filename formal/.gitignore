@@ -1,0 +1,5 @@
+*.olean*
+*.ilean*
+*.trace
+*Tmp.lean
+.lake/
