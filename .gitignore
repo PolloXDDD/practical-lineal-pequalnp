@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.exe
+*.o
+*.obj
+*.olean
+*.ilean
+*.olean.*
+*.ir
+*.trace
+.lake/
+build/
+.venv/
