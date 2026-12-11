@@ -1,0 +1,21 @@
+equality bits=2 prefix=28 suffix=18 bytes=46 instances=20
+difference bits=2 prefix=30 suffix=10 bytes=40 instances=20
+equality bits=3 prefix=38 suffix=27 bytes=65 instances=72
+difference bits=3 prefix=39 suffix=15 bytes=54 instances=72
+equality bits=4 prefix=47 suffix=36 bytes=83 instances=272
+difference bits=4 prefix=48 suffix=20 bytes=68 instances=272
+equality bits=5 prefix=59 suffix=47 bytes=106 instances=1056
+difference bits=5 prefix=62 suffix=26 bytes=88 instances=1056
+equality bits=6 prefix=70 suffix=58 bytes=128 instances=4160
+difference bits=6 prefix=74 suffix=32 bytes=106 instances=4160
+hadamard bits=1 prefix=92 suffix=9 bytes=101 instances=4
+hadamard bits=2 prefix=196 suffix=18 bytes=214 instances=16
+hadamard bits=3 prefix=286 suffix=31 bytes=317 instances=64
+hadamard bits=4 prefix=376 suffix=44 bytes=420 instances=256
+bits=64 degree=1 min_dimension_from_zero_test_bound=18446744073709551616
+bits=64 degree=2 min_dimension_from_zero_test_bound=6074000999
+bits=64 degree=3 min_dimension_from_zero_test_bound=4801278
+bits=64 degree=4 min_dimension_from_zero_test_bound=145053
+bits=64 degree=8 min_dimension_from_zero_test_bound=960
+bits=64 degree=16 min_dimension_from_zero_test_bound=101
+PASS
