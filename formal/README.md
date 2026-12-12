@@ -3,8 +3,8 @@
 Use the pinned Lean 4 toolchain in this directory. The proofs import only the
 standard `Init` environment and local files. From the repository root, run
 `python3 formal/check.py` to rebuild into a temporary directory and audit
-each public theorem. This checks the reference search and a **negative**
-result about the byte machine. Neither gives a polynomial-time SAT algorithm.
+each public theorem. This checks the search, word tests, signed substitutions and a model-specific
+result about the byte machine. The general polynomial-time goal is open.
 
 For a manual build of the search modules only, run
 
@@ -266,3 +266,16 @@ This version can materialize large lists of exceptions.
 
 For a manual build after Search, run `lean -o Blocks.olean Blocks.lean`
 and then `lean BlockSearch.lean`.
+
+## WordBounds.lean
+
+[WordBounds.lean](WordBounds.lean) proves the two tests used by the
+[32-bit input program](../research/word/MODEL.md). Variables are numbered
+from zero in Lean. The bit for a positive literal is true when its variable
+is true. For each CNF, `lowerIff` identifies nonzero low bits with models
+uniform from index 4 onward. `upperIff` identifies nonzero high bits with
+satisfiability of the clauses entirely on indices 0 through 4. The theorem
+`between` justifies both decisions and `exactSmall` proves that they cover
+all inputs using only those indices. This proof concerns the mathematical
+bit positions and CNF semantics. Encoding, instruction costs and the two
+host implementations require separate checks.
