@@ -1,0 +1,9 @@
+seed 1162627405
+ordered_two {"matching": 0, "max_nodes": 1, "merged": 0, "replayed": 0, "sat": 7157, "split": 0, "unsat": 2567} aae6e904ec443a3baa89c7c4affa85a4241ff44e2d914b34d64b2ea3f40ea48f
+matching {"matching": 192, "max_nodes": 1, "merged": 0, "partial": 444, "replayed": 0, "sat": 156, "split": 0, "unsat": 36} ed62ef6fb7003ce312e336cdef8fc50050677aa896e01f80f7d1be89d49a1f1d
+binary_only {"matching": 0, "max_nodes": 1, "merged": 4, "partial": 1728, "replayed": 0, "sat": 156, "split": 0, "unsat": 36} c58be1888547888360add17351f88ec8270c3bdc1a58dfb7b00d01e2d4523370
+triples {"matching": 0, "max_nodes": 15, "merged": 68, "partial": 7560, "replayed": 0, "sat": 257, "split": 12, "unsat": 3} b4fc47d5171d445216b314d6e953f7a199f9c177db1ff4dbe48a9752d1f3bb99
+triples_replay {"matching": 0, "max_nodes": 15, "merged": 68, "replayed": 68, "sat": 257, "split": 12, "unsat": 3} c407d1cd005ca55dc4d21ce6e67a0172826f7c4d4465c06be8607c674d39e63b
+weighted {"matching": 0, "max_nodes": 1, "merged": 9, "replayed": 0, "sat": 299, "split": 0, "unsat": 213} bdd258f1ddf5bb4dba569121936a12a8598a5b8646f335880a5020deab266f76
+weighted_replay {"matching": 0, "max_nodes": 1, "merged": 1, "replayed": 1, "sat": 39, "split": 0, "unsat": 25} ef694c6c31f55d278e5ae74a187cfe81008cb06d25484c581102511ea9bbd139
+random {"matching": 6, "max_nodes": 5, "merged": 48, "partial": 1072, "replayed": 0, "sat": 878, "split": 14, "unsat": 146} 4244fa7d26192479459c7bdf4eeda0262f97b115456dc9d2b8604dd39c167579
