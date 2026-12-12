@@ -4,7 +4,10 @@ import Init
 namespace Ram
 
 /-- Total read function. Reading beyond the end returns zero. -/
-def byteAt (x : List Nat) (i : Nat) : Nat := x[i]?.getD 0
+def byteAt : List Nat → Nat → Nat
+  | [], _ => 0
+  | b :: _, 0 => b
+  | _ :: bs, i+1 => byteAt bs i
 
 /-- A valid, same-length change confined to address i reverses the answer. -/
 def Flip (valid : List Nat → Prop) (sat : List Nat → Prop) (x : List Nat) (i : Nat) : Prop :=
