@@ -209,3 +209,38 @@ For a manual build, after Slope.lean run
 lean -o Scalar.olean Scalar.lean
 lean ScalarChecks.lean
 ```
+
+## Every byte length, using only three small identifiers
+
+[Compact.lean](Compact.lean) strengthens the result. At every n ≥ 21 there
+is a two-clause file using only the variable 1, with a header bound of 111
+or 1111 according to the parity of n. Its first clause has k+1 copies of
+the positive literal 1. A final unit forces that variable false. For example,
+
+```text
+p cnf 111 2
+1 1 1 1 0
+-1 0
+```
+
+Changing any positive 1 to 2 makes the formula SAT. Changing any **space
+between two of them** to a 1 joins the adjacent names into a legal positive
+111 and also makes it SAT. Thus n−21 or more distinct addresses are
+sensitive. The base file and all the alternatives are valid even with the
+header bound and all identifiers fixed to this small range. The initial
+register values and the entire byte alphabet together supply at most
+12 distinct addresses without further register writes.
+
+`Compact.lower` proves that a program with P instructions which is correct
+even on this restricted input class at just this length needs a budget T
+satisfying
+
+```text
+2n(P+1) ≤ (T+1)P + 54(P+1).
+```
+
+Hence by `Compact.impossibleAt`, the budget 2n+10 fails whenever
+`2n > 65P+54`. For a fixed 128-instruction program this includes every
+length n ≥ 4188. The claim concerns worst cases at each length. It is
+independent of the number of available registers. As before, the input
+interface is crucial. Build manually with `lean Compact.lean` after Scalar.

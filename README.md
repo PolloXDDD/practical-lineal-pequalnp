@@ -6,12 +6,14 @@ repository's fixed scalar byte model**, even with unlimited working storage.
 The conclusion depends on the input and instruction conventions. It does
 not exclude a larger linear constant or a different input interface.
 
-[The Lean theorem for finite programs](formal/Scalar.lean) uses two clauses. If the same
-long decimal variable name occurs throughout a positive clause, a negative
-unit on that name makes the file UNSAT. Changing one digit in any occurrence
-in the positive clause makes it SAT. Almost every byte can matter. Counting
-reads, register addresses and loop control proves the obstruction.
-[Read the argument and its limits](formal/README.md#the-byte-machine).
+[The finite-program proof](formal/Scalar.lean) counts input reads, register
+addresses and loop control. The [stronger theorem](formal/Compact.lean)
+works at every length n ≥ 21 and gives an explicit test. A program of P
+instructions fails the requested bound in the worst case whenever
+**2n > 65P + 54**. The base formula needs only variable 1. Its first clause
+contains repeated positive 1s and its second clause forces 1 false. Even
+changing a space in `1 1` to produce the legal variable `111` can make the
+formula SAT. [Read the proof and scope](formal/README.md#every-byte-length-using-only-three-small-identifiers).
 
 The same obstruction holds for [short Horn clauses at every sufficiently
 large input length](research/ram/README.md). A [packed input experiment](research/packed/README.md)
@@ -25,6 +27,7 @@ program fails on other valid inputs.
 * [Research register](research/INDEX.md)
 * [Lean 4 verification](formal/README.md) of the instruction bound and an
   exact reference search with an exponential worst case for both outcomes
+* [Current checkpoint](checkpoints/2026-12-12-scalar.md)
 * [Resume checkpoint](checkpoints/2026-12-12-resume.md) and
   [initial checkpoint](checkpoints/2026-12-11-start.md)
 
