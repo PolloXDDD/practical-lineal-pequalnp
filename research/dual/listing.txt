@@ -1,0 +1,453 @@
+entry:
+     0  mov i 0
+     1  mov models 18446744073709551615
+     2  mov upper 18446744073709551615
+     3  mov clause 0
+     4  bnz n next
+yes:
+     5  out 1
+     6  halt
+  7..7  reserved (halt)
+escape:
+     8  jump longname
+next:
+     9  read32 x i
+    10  add i i 4
+    11  bz x core_end
+    12  lt test x 14
+    13  bz test outside
+    14  shl target x 3
+    15  jumpreg target
+core2:
+    16  or clause clause 12297829382473034410
+    17  read32 x i
+    18  add i i 4
+    19  bz x core_end
+    20  lt test x 14
+    21  bz test outside
+    22  shl target x 3
+    23  jumpreg target
+core3:
+    24  or clause clause 6148914691236517205
+    25  read32 x i
+    26  add i i 4
+    27  bz x core_end
+    28  lt test x 14
+    29  bz test outside
+    30  shl target x 3
+    31  jumpreg target
+core4:
+    32  or clause clause 14757395258967641292
+    33  read32 x i
+    34  add i i 4
+    35  bz x core_end
+    36  lt test x 14
+    37  bz test outside
+    38  shl target x 3
+    39  jumpreg target
+core5:
+    40  or clause clause 3689348814741910323
+    41  read32 x i
+    42  add i i 4
+    43  bz x core_end
+    44  lt test x 14
+    45  bz test outside
+    46  shl target x 3
+    47  jumpreg target
+core6:
+    48  or clause clause 17361641481138401520
+    49  read32 x i
+    50  add i i 4
+    51  bz x core_end
+    52  lt test x 14
+    53  bz test outside
+    54  shl target x 3
+    55  jumpreg target
+core7:
+    56  or clause clause 1085102592571150095
+    57  read32 x i
+    58  add i i 4
+    59  bz x core_end
+    60  lt test x 14
+    61  bz test outside
+    62  shl target x 3
+    63  jumpreg target
+core8:
+    64  or clause clause 18374966859414961920
+    65  read32 x i
+    66  add i i 4
+    67  bz x core_end
+    68  lt test x 14
+    69  bz test outside
+    70  shl target x 3
+    71  jumpreg target
+core9:
+    72  or clause clause 71777214294589695
+    73  read32 x i
+    74  add i i 4
+    75  bz x core_end
+    76  lt test x 14
+    77  bz test outside
+    78  shl target x 3
+    79  jumpreg target
+core10:
+    80  or clause clause 18446462603027742720
+    81  read32 x i
+    82  add i i 4
+    83  bz x core_end
+    84  lt test x 14
+    85  bz test outside
+    86  shl target x 3
+    87  jumpreg target
+core11:
+    88  or clause clause 281470681808895
+    89  read32 x i
+    90  add i i 4
+    91  bz x core_end
+    92  lt test x 14
+    93  bz test outside
+    94  shl target x 3
+    95  jumpreg target
+core12:
+    96  or clause clause 18446744069414584320
+    97  read32 x i
+    98  add i i 4
+    99  bz x core_end
+   100  lt test x 14
+   101  bz test outside
+   102  shl target x 3
+   103  jumpreg target
+core13:
+   104  or clause clause 4294967295
+   105  read32 x i
+   106  add i i 4
+   107  bz x core_end
+   108  lt test x 14
+   109  bz test outside
+   110  shl target x 3
+   111  jumpreg target
+outside:
+   112  and sign x 1
+   113  bnz sign negative
+positive:
+   114  or clause clause 18446744069414584320
+   115  read32 x i
+   116  add i i 4
+   117  bz x mixed_end
+   118  lt test x 14
+   119  bz test outside
+   120  shl target x 7
+   121  jumpreg target
+mixed_end:
+   122  and models models clause
+   123  mov clause 0
+   124  lt test i n
+   125  bnz test next
+   126  jump finish
+  127..127  reserved (halt)
+mixed_escape:
+   128  jump longname
+no:
+   129  out 0
+   130  halt
+negative:
+   131  or clause clause 4294967295
+   132  read32 x i
+   133  add i i 4
+   134  bz x mixed_end
+   135  lt test x 14
+   136  bz test outside
+   137  shl target x 7
+   138  jumpreg target
+longname:
+   139  read32 x i
+   140  add i i 4
+   141  and sign x 1
+more:
+   142  read32 x i
+   143  add i i 4
+   144  shr test x 31
+   145  bnz test more
+   146  bnz sign negative
+   147  jump positive
+core_end:
+   148  and models models clause
+   149  and upper upper clause
+   150  mov clause 0
+   151  lt test i n
+   152  bnz test next
+finish:
+   153  bnz models yes
+   154  bz upper no
+   155  jump build
+  156..255  reserved (halt)
+mixed2:
+   256  or clause clause 12297829382473034410
+   257  read32 x i
+   258  add i i 4
+   259  bz x mixed_end
+   260  lt test x 14
+   261  bz test outside
+   262  shl target x 7
+   263  jumpreg target
+  264..383  reserved (halt)
+mixed3:
+   384  or clause clause 6148914691236517205
+   385  read32 x i
+   386  add i i 4
+   387  bz x mixed_end
+   388  lt test x 14
+   389  bz test outside
+   390  shl target x 7
+   391  jumpreg target
+  392..511  reserved (halt)
+mixed4:
+   512  or clause clause 14757395258967641292
+   513  read32 x i
+   514  add i i 4
+   515  bz x mixed_end
+   516  lt test x 14
+   517  bz test outside
+   518  shl target x 7
+   519  jumpreg target
+  520..639  reserved (halt)
+mixed5:
+   640  or clause clause 3689348814741910323
+   641  read32 x i
+   642  add i i 4
+   643  bz x mixed_end
+   644  lt test x 14
+   645  bz test outside
+   646  shl target x 7
+   647  jumpreg target
+  648..767  reserved (halt)
+mixed6:
+   768  or clause clause 17361641481138401520
+   769  read32 x i
+   770  add i i 4
+   771  bz x mixed_end
+   772  lt test x 14
+   773  bz test outside
+   774  shl target x 7
+   775  jumpreg target
+  776..895  reserved (halt)
+mixed7:
+   896  or clause clause 1085102592571150095
+   897  read32 x i
+   898  add i i 4
+   899  bz x mixed_end
+   900  lt test x 14
+   901  bz test outside
+   902  shl target x 7
+   903  jumpreg target
+  904..1023  reserved (halt)
+mixed8:
+  1024  or clause clause 18374966859414961920
+  1025  read32 x i
+  1026  add i i 4
+  1027  bz x mixed_end
+  1028  lt test x 14
+  1029  bz test outside
+  1030  shl target x 7
+  1031  jumpreg target
+  1032..1151  reserved (halt)
+mixed9:
+  1152  or clause clause 71777214294589695
+  1153  read32 x i
+  1154  add i i 4
+  1155  bz x mixed_end
+  1156  lt test x 14
+  1157  bz test outside
+  1158  shl target x 7
+  1159  jumpreg target
+  1160..1279  reserved (halt)
+mixed10:
+  1280  or clause clause 18446462603027742720
+  1281  read32 x i
+  1282  add i i 4
+  1283  bz x mixed_end
+  1284  lt test x 14
+  1285  bz test outside
+  1286  shl target x 7
+  1287  jumpreg target
+  1288..1407  reserved (halt)
+mixed11:
+  1408  or clause clause 281470681808895
+  1409  read32 x i
+  1410  add i i 4
+  1411  bz x mixed_end
+  1412  lt test x 14
+  1413  bz test outside
+  1414  shl target x 7
+  1415  jumpreg target
+  1416..1535  reserved (halt)
+mixed12:
+  1536  or clause clause 18446744069414584320
+  1537  read32 x i
+  1538  add i i 4
+  1539  bz x mixed_end
+  1540  lt test x 14
+  1541  bz test outside
+  1542  shl target x 7
+  1543  jumpreg target
+  1544..1663  reserved (halt)
+mixed13:
+  1664  or clause clause 4294967295
+  1665  read32 x i
+  1666  add i i 4
+  1667  bz x mixed_end
+  1668  lt test x 14
+  1669  bz test outside
+  1670  shl target x 7
+  1671  jumpreg target
+build:
+  1672  mov i 0
+  1673  mov end 0
+  1674  mov k 0
+  1675  mov zero 0
+  1676  mov one 1
+  1677  add root n n
+  1678  mov free root
+  1679  store free zero
+  1680  add free free 1
+  1681  store free zero
+  1682  add free free 1
+  1683  store free zero
+  1684  add free free 1
+parse:
+  1685  read32 x i
+  1686  add i i 4
+  1687  bz x put
+  1688  mov node root
+  1689  eq long x 1
+  1690  bz long first
+  1691  read32 x i
+  1692  add i i 4
+first:
+  1693  and sign x 1
+  1694  sub x x sign
+limb:
+  1695  shr more x 31
+  1696  mov left 32
+trie:
+  1697  and bit x 1
+  1698  shr x x 1
+  1699  add link node bit
+  1700  load node link
+  1701  bnz node known
+  1702  mov node free
+  1703  store link node
+  1704  store free zero
+  1705  add free free 1
+  1706  store free zero
+  1707  add free free 1
+  1708  store free zero
+  1709  add free free 1
+known:
+  1710  sub left left 1
+  1711  bnz left trie
+  1712  and more more long
+  1713  bz more terminal
+  1714  read32 x i
+  1715  add i i 4
+  1716  jump limb
+terminal:
+  1717  add link node 2
+  1718  load id link
+  1719  bnz id number
+  1720  add k k 1
+  1721  mov id k
+  1722  store link id
+number:
+  1723  shl x id 1
+  1724  or x x sign
+put:
+  1725  store end x
+  1726  add end end 1
+  1727  lt test i n
+  1728  bnz test parse
+  1729  mov table free
+  1730  add link table 2
+  1731  mov mask 12297829382473034410
+  1732  store link mask
+  1733  add link table 3
+  1734  mov mask 6148914691236517205
+  1735  store link mask
+  1736  add link table 4
+  1737  mov mask 14757395258967641292
+  1738  store link mask
+  1739  add link table 5
+  1740  mov mask 3689348814741910323
+  1741  store link mask
+  1742  add link table 6
+  1743  mov mask 17361641481138401520
+  1744  store link mask
+  1745  add link table 7
+  1746  mov mask 1085102592571150095
+  1747  store link mask
+  1748  add link table 8
+  1749  mov mask 18374966859414961920
+  1750  store link mask
+  1751  add link table 9
+  1752  mov mask 71777214294589695
+  1753  store link mask
+  1754  add link table 10
+  1755  mov mask 18446462603027742720
+  1756  store link mask
+  1757  add link table 11
+  1758  mov mask 281470681808895
+  1759  store link mask
+  1760  mov depth 5
+node:
+  1761  mov i 0
+  1762  mov models 18446744073709551615
+  1763  mov clause 0
+visit:
+  1764  load x i
+  1765  add i i 1
+  1766  bz x delimiter
+  1767  lt test x 12
+  1768  bz test tail
+  1769  add link table x
+  1770  load mask link
+  1771  or clause clause mask
+  1772  jump visit
+tail:
+  1773  shr id x 1
+  1774  and sign x 1
+  1775  lt test depth id
+  1776  bnz test unknown
+  1777  add link n id
+  1778  load val link
+  1779  eq test val sign
+  1780  bnz test visit
+hit:
+  1781  mov clause 18446744073709551615
+  1782  jump visit
+unknown:
+  1783  bz sign hit
+  1784  or clause clause 18446744069414584320
+  1785  jump visit
+delimiter:
+  1786  and models models clause
+  1787  bz models backtrack
+  1788  mov clause 0
+  1789  lt test i end
+  1790  bnz test visit
+  1791  and test models 4294967295
+  1792  bnz test yes
+  1793  add depth depth 1
+  1794  add link n depth
+  1795  store link zero
+  1796  jump node
+backtrack:
+  1797  eq test depth 5
+  1798  bnz test no
+  1799  add link n depth
+  1800  load val link
+  1801  bz val flip
+  1802  sub depth depth 1
+  1803  jump backtrack
+flip:
+  1804  store link one
+  1805  jump node

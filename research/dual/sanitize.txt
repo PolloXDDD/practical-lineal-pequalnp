@@ -1,0 +1,12 @@
+active 384 address span 1806 registers 26
+domain direct-SAT direct-UNSAT search-SAT search-UNSAT promoted digest
+ordered 2017 364 0 0 6 cc9a6047cc1108713e07231a1812c4bcf85e3e9dc8ade117b09a78fddc36189c
+full-width subsets 255 1 0 0 0 5291694f952aef0a32c6374b1076217991c1f18b4c16592a32642040fa8b3bdd
+sparse 50 9 20 21 47 96e8be2ebd082894b5af474b34487e78248b37c48330bae0a495de5c9fb09761
+delayed 1 1 4 4 2 a152a789967b838acb818759dfbb2be7b3d6d48fc6b3adabf2f25131e0ca2ec0
+long-trie-prefixes 0 0 1 3 0 245c7f0e11e21eaf4a4e0db17651a449f759598afd1855f534921604306fccda
+ordered-with-seven 1116 114 4 2 4 bce876a7920c2c4eb0e5d01e7a6cf204f540e1c105add9eb1bd69d6ee31115de
+columns 221 73 12 16 193 8f433d429385903b4f1e10ca91f3ae7d9ad5bdd0ac8030431dcafe7c7e95a857
+total 3660 562 41 46 252 valid 4309 invalid 12
+instruction coverage 384 of 384
+PASS
