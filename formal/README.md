@@ -173,3 +173,39 @@ only hold for all sufficiently large n. `arbitrarilyLarge` and `beatsDouble`
 give these statements with integer inequalities. The program length P is
 fixed for a particular solver but can vary between solvers. The improvement
 over slope 2 is not a fixed universal gap independent of P.
+
+## Concrete finite programs
+
+[Scalar.lean](Scalar.lean) interprets finite code on the exact width of
+[MODEL.md](../MODEL.md). `Scalar.widthExact` proves the width is the least
+integer w with 2^w ≥ 256(n+2). A `Program R P` has R registers and P code
+slots. Arithmetic wraps at 2^w, the input length is in a designated register,
+other registers start at zero and work cells require initialization.
+Input reads, work loads and stores use addresses already in registers.
+Comparison and branch are distinct instructions. Output and halt each
+consume a step. An invalid operation or timeout fails to return a bit.
+All moves, shifts, arithmetic and control transfers are explicit. The
+interpreter includes some conveniences, such as immediate operands, that
+preserve the address and instruction-count argument.
+
+`Scalar.simulate` maps every successful execution to a trace of the relaxed
+machine with the same answer. Its extra fuel unit permits a free final stop
+in the relaxed interpreter. `Scalar.impossible` states the two-clause
+contradiction for the concrete interpreter, with exactly 2n+10 units of
+fuel. `Scalar.beatsDouble` transfers the arbitrary-offset statement.
+The result holds regardless of the memory a program actually uses.
+The interpreter describes a computational model. The cost of running
+the Lean interpreter on a physical computer is a separate quantity.
+
+[ScalarChecks.lean](ScalarChecks.lean) exercises the finite interpreter.
+The examples include exact and insufficient fuel, bounds faults, uninitialized
+memory, 10-bit arithmetic, indirect jumps, output discipline and a program
+inspecting multiple bytes. These examples are additional tests. The proofs
+in Scalar.lean hold for arbitrary programs and do not rely on the examples.
+
+For a manual build, after Slope.lean run
+
+```sh
+lean -o Scalar.olean Scalar.lean
+lean ScalarChecks.lean
+```
