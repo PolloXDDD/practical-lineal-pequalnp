@@ -1,0 +1,9 @@
+signed gate truth-table cases 3456
+small formulas 234 sat 60 unsat 174
+all primary assignments 24372 all-wire assignments 226440
+mutations 2575 recognized and exhaustively checked 3
+vertices 480 edges 10538 degree with loops 44
+trace(A^16) - 44^16 = 9349218275202837804 < 3011361496339065143296 = 22^16
+SAT vars 175786 clauses 568550 bytes 11819099 sha256 ea29534ee69f5281865773eb602f19e0c8cfb3eab772b0a6b604e58e8038c3c9
+UNSAT vars 175786 clauses 568550 bytes 11819099 sha256 fa4f665f2966f15b3433db425d742e3cd1b41e6bf7917669281e2290e2fb9bde
+parity leaves with degree 3 137438953472 budget 23638208
