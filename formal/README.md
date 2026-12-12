@@ -279,3 +279,13 @@ satisfiability of the clauses entirely on indices 0 through 4. The theorem
 all inputs using only those indices. This proof concerns the mathematical
 bit positions and CNF semantics. Encoding, instruction costs and the two
 host implementations require separate checks.
+
+## Dual.lean and DualCost.lean
+
+[Dual](Dual.lean) checks the left-to-right two-register pass on arbitrary
+decoded CNFs. [DualCost](DualCost.lean) constructs its absolute instruction
+paths and proves the [direct-class guarantee](../research/dual/README.md).
+The six-name classes include the earlier direct cases. The count covers
+all occurrences and delimiters, the exact number of long-name words and
+control through either halt or the transfer to general search. Relating the
+path definitions to an operational semantics on raw bytes remains open.

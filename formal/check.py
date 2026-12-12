@@ -7,7 +7,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 MODULES = ("Search", "Counts", "Family", "Last", "Byte", "Ram", "Digits",
-           "Sensitive", "Length", "Budget", "Slope", "Scalar", "ScalarChecks", "Compact", "Blocks", "BlockSearch", "WordBounds")
+           "Sensitive", "Length", "Budget", "Slope", "Scalar", "ScalarChecks", "Compact", "Blocks", "BlockSearch", "WordBounds", "Dual", "DualCost")
 
 
 def main():
