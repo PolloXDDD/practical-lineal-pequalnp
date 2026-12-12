@@ -1,0 +1,12 @@
+Negative control verified. A collision can preserve UNSAT.
+d=1..8, base lengths. Truth tables verified 8 UNSAT, 44 SAT clause deletions, 3600 SAT single-digit substitutions.
+n=69..373, every byte length. Truth tables verified 305 UNSAT. Direct witnesses verified 48408 SAT substitutions to 3.
+Arithmetic lower bounds only, no large strings materialized. R=32.
+P d n sensitive lower_bound budget excess
+1 292 172295 170528 681535 344600 336935
+8 320 206735 204800 460475 413480 46995
+32 416 348623 346112 713558 697256 16302
+64 544 595151 591872 1201947 1190312 11635
+128 800 1284815 1280000 2579709 2569640 10069
+1024 4384 38465232 38438912 76952611 76930474 22137
+1000000 4000288 32004632167635 32004608165888 64009280340704 64009264335280 16005424
