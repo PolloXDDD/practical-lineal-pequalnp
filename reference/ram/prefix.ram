@@ -1,0 +1,317 @@
+# Fixed scalar program. n is the supplied length, other registers start at 0.
+# The binary output on malformed input is 0, with a separate bad register set.
+# Data registers are only formed by the instructions below.
+copy one 1
+copy two 2
+copy three 3
+copy four 4
+copy five 5
+copy ten 10
+copy eleven 11
+copy tab 9
+copy cr 13
+copy space 32
+copy minus 45
+copy digit0 48
+copy digit9 57
+copy letterC 99
+copy letterF 102
+copy letterN 110
+copy letterP 112
+copy high 128
+
+# Memory [0,n) holds headers and signed occurrences. Each header is the address
+# of the next header. [n,2n) holds decisions. Decimal trie starts at 2n.
+copy first one
+copy free one
+add root n n
+copy heap root
+add limit heap eleven
+root_init:
+store heap zero
+add heap heap one
+lt test heap limit
+bnz test root_init
+
+# phase = 0,1,2,3,4,5 means expect p, cnf, V, M, newline/EOF, body.
+lex:
+eq test pos n
+bnz test eof
+read b pos
+lt test b high
+bz test invalid
+eq test b ten
+bnz test newline
+eq test b space
+bnz test advance
+lt test b tab
+bnz test token
+le test b cr
+bnz test advance
+token:
+bz first start
+eq test b letterC
+bnz test comment
+start:
+copy first zero
+copy begin pos
+scan_word:
+add pos pos one
+eq test pos n
+bnz test dispatch
+read b pos
+eq test b space
+bnz test dispatch
+lt test b tab
+bnz test scan_word
+le test b cr
+bz test scan_word
+dispatch:
+eq test phase five
+bnz test body
+bz phase header_p
+eq test phase one
+bnz test header_cnf
+eq test phase two
+bnz test header_v
+eq test phase three
+bnz test count_digit
+jump invalid
+
+newline:
+copy first one
+bz phase advance
+eq test phase four
+bnz test body_start
+eq test phase five
+bz test invalid
+jump advance
+body_start:
+copy phase five
+advance:
+add pos pos one
+jump lex
+
+comment:
+add pos pos one
+eq test pos n
+bnz test eof
+read b pos
+lt test b high
+bz test invalid
+eq test b ten
+bnz test newline
+jump comment
+
+header_p:
+sub size pos begin
+eq test size one
+bz test invalid
+read b begin
+eq test b letterP
+bz test invalid
+copy phase one
+jump lex
+header_cnf:
+sub size pos begin
+eq test size three
+bz test invalid
+read b begin
+eq test b letterC
+bz test invalid
+add begin begin one
+read b begin
+eq test b letterN
+bz test invalid
+add begin begin one
+read b begin
+eq test b letterF
+bz test invalid
+copy phase two
+jump lex
+
+# Store V by its digit range in the input. Discard leading zeros.
+header_v:
+copy leading pos
+bound_digit:
+read b begin
+lt test b digit0
+bnz test invalid
+lt test digit9 b
+bnz test invalid
+eq test leading pos
+bz test bound_next
+eq test b digit0
+bnz test bound_next
+copy leading begin
+bound_next:
+add begin begin one
+lt test begin pos
+bnz test bound_digit
+sub width pos leading
+copy phase three
+jump lex
+
+# M cannot exceed n. When previous <= n, 10*previous+9 fits the word.
+count_digit:
+read b begin
+lt test b digit0
+bnz test invalid
+lt test digit9 b
+bnz test invalid
+sub b b digit0
+shl tmp expected three
+add expected expected expected
+add expected expected tmp
+add expected expected b
+lt test n expected
+bnz test invalid
+add begin begin one
+lt test begin pos
+bnz test count_digit
+copy phase four
+jump lex
+
+body:
+read b begin
+eq test b digit0
+bz test signed
+add tmp begin one
+eq test tmp pos
+bz test invalid
+store slot free
+copy slot free
+add free free one
+add actual actual one
+jump lex
+
+signed:
+copy sign one
+eq test b minus
+bz test literal_name
+copy sign zero
+add begin begin one
+eq test begin pos
+bnz test invalid
+read b begin
+eq test b digit0
+bnz test invalid
+literal_name:
+sub size pos begin
+lt test width size
+bnz test invalid
+eq compare size width
+copy vp leading
+copy parent root
+name_digit:
+read b begin
+lt test b digit0
+bnz test invalid
+lt test digit9 b
+bnz test invalid
+bz compare insert
+read other vp
+lt test other b
+bnz test invalid
+eq compare b other
+add vp vp one
+insert:
+sub b b digit0
+add edge parent b
+load child edge
+bnz child descend
+copy child heap
+store edge child
+add limit heap eleven
+trie_init:
+store heap zero
+add heap heap one
+lt test heap limit
+bnz test trie_init
+descend:
+copy parent child
+add begin begin one
+lt test begin pos
+bnz test name_digit
+add terminal parent ten
+load id terminal
+bnz id append
+add k k one
+copy id k
+store terminal id
+append:
+add lit id id
+add lit lit sign
+store free lit
+add free free one
+jump lex
+
+eof:
+lt test phase four
+bnz test invalid
+add tmp slot one
+eq test tmp free
+bz test invalid
+eq test expected actual
+bz test invalid
+
+# PrefixSAT.search. A jump to next_clause skips an already satisfied tail.
+node:
+copy pending zero
+copy index zero
+next_clause:
+eq test index slot
+bnz test complete
+clause_visit:
+load end index
+add index index one
+copy unknown zero
+next_literal:
+eq test index end
+bnz test unresolved
+literal_visit:
+load lit index
+add index index one
+shr var lit one
+sub var var one
+lt test var depth
+bnz test assigned
+copy unknown one
+jump next_literal
+assigned:
+add address n var
+load value address
+and sign lit one
+eq test value sign
+bz test next_literal
+copy index end
+jump next_clause
+unresolved:
+bz unknown backtrack
+copy pending one
+jump next_clause
+complete:
+bz pending sat
+add address n depth
+store address zero
+add depth depth one
+jump node
+backtrack:
+bz depth unsat
+sub depth depth one
+add address n depth
+load value address
+bnz value backtrack
+flip:
+store address one
+add depth depth one
+jump node
+
+sat:
+out one
+halt
+invalid:
+copy bad one
+unsat:
+out zero
+halt

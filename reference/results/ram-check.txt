@@ -1,0 +1,12 @@
+registers=57 instructions=258
+path maxima entry=23 root_init=4 lex=18 scan_word=32 comment=17 bound_digit=16 count_digit=17 name_digit=30 trie_init=19 node=2 next_clause=7 next_literal=15 backtrack=8
+T <= 85 + 339n + 17N + 22C + 15L
+fixtures SAT=11 UNSAT=6 INVALID=14 7d3ede59e4c90a22b0dec04c1f3b87873fddb80b8df28c6191cf226aa22e2597
+lexical SAT=76 UNSAT=14 INVALID=5051 f0ae42d7013b127f1925192cde727d28c1f9534051373a57f680fe5cdd488172
+ordered SAT=7313 UNSAT=2815 INVALID=0 102b4d610f41a8e88946a0e8acc23cc9a3a3c048d9671fcffe7073e0418de09e
+random SAT=80 UNSAT=170 INVALID=0 e4ad2bdc4b06d81e9e9bf8c2e54046843e247fb6d085764c4e7c7189f4271b3a
+full SAT=9 UNSAT=9 INVALID=0 940ba1a834f2a5b9b0e531f2cd0d6251e253aad1e018210ebb7eab76f62b7cae
+star SAT=7 UNSAT=7 INVALID=0 7c847944222d4cf911a55012b747147b6b3423a396bcda27ecd26d08dab5d314
+dense SAT=36 UNSAT=36 INVALID=0 4961c6da592e39a683a7cbe1770abe91878519932b9cf46854a4a05c807907ba
+records 15654 SAT=7532 UNSAT=3057 INVALID=5065 instruction addresses visited 258
+Scalar.decideBytes matched 31 cases at measured fuel and one less

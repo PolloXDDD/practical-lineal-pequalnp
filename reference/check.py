@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 from .dimacs import Formula, parse
-from .families import deep, encode, full, star
+from .families import deep, dense, dense_length, encode, full, star
 from .prefix import Counts, solve
 
 HERE = Path(__file__).resolve().parent
@@ -123,6 +123,7 @@ def domains(quick: bool):
     yield "sparse_random", random_instances(250 if quick else 5000)
     yield "full", (full(k, sat) for k in range(1, 13) for sat in (False, True))
     yield "star", (star(k, sat) for k in range(3, 13) for sat in (False, True))
+    yield "dense", (dense(k, sat) for k in range(2, 13) for sat in (False, True))
 
 
 def verify_case(data: bytes, domain: str, counts: Counts) -> tuple[str, str, str]:
@@ -139,9 +140,13 @@ def verify_case(data: bytes, domain: str, counts: Counts) -> tuple[str, str, str
     if answer != truth_table(parsed) or solve(parsed) != answer:
         raise AssertionError(("decision discrepancy", data, answer))
     k, clauses = parsed
+    occurrences = sum(map(len, clauses))
+    # The additional aggregate bound on first-occurrence scans is in COST.md.
+    whole_tree = 2 ** (k + 1) - 1
+    scan_bound = (occurrences - k + 2 * len(clauses) + 1) * whole_tree - (k + 1)
     if not (counts.nodes + 1 <= 2 ** (k + 1)
             and counts.clauses <= counts.nodes * len(clauses)
-            and counts.literals <= counts.nodes * sum(map(len, clauses))
+            and counts.literals <= min(counts.nodes * occurrences, scan_bound)
             and counts.flips * 2 + 1 <= counts.nodes):
         raise AssertionError(("event bound failed", data, counts))
     if domain in ("full", "star"):
@@ -153,6 +158,12 @@ def verify_case(data: bytes, domain: str, counts: Counts) -> tuple[str, str, str
                 or len(set(map(frozenset, clauses))) != len(clauses)
                 or counts.literals < (k - 2) * (2**k - 1)):
             raise AssertionError(("star invariant failed", data, counts))
+    if domain == "dense":
+        if (data != dense(k, answer) or len(data) != dense_length(k)
+                or counts.nodes != 2**k + 1 + int(answer)
+                or counts.flips != 2 ** (k - 1)
+                or counts.literals < (len(str(k)) + 1) * (2**k - 1)):
+            raise AssertionError(("dense pair invariant failed", data, counts))
     canonical = str(k) + "".join(" " + str(x) for c in clauses for x in (*c, 0))
     label = "SAT" if answer else "UNSAT"
     return label, canonical, f"{label} {counts}"
@@ -167,7 +178,7 @@ def compare(command: list[str], cases: Path, expected: Path, work: Path) -> None
             for i, (a, b) in enumerate(it.zip_longest(received, wanted), 1):
                 if a is None or b is None or a.rstrip(b"\r\n") != b.rstrip(b"\r\n"):
                     raise AssertionError((command[0], i, a, b))
-    print(Path(command[0]).name, "matched")
+    print(Path(command[0]).name, "matched", flush=True)
 
 
 def check_cli(binary: Path, k: int) -> None:
