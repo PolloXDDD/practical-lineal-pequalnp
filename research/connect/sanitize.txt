@@ -1,0 +1,12 @@
+seed 24588 slots 736 registers 29
+domain direct-SAT direct-UNSAT search-SAT search-UNSAT in-budget digest
+ordered 2657 456 480 24 2439 9b92190db7894456f43f6734a91d9c57bc2a1e98db282d7c1b83dd83361ee932
+boundary 434 201 656 40 121 b8a5740e212bba25c123f1e53207dc8223a1f81c9a6def0299fcca20e160f988
+forget 1242 480 72 36 36 ebb5fe38b8af9e5b6ebf9a2b911d2ac9a20c3e9f950e13f8d46ee85dd298f31a
+moving 84 2 14 0 1 9d21a7036a5e40c5badf956e0b2efe5bdaad10f1710584a0d4afbec0a7eea0fe
+sparse 4 1 33 12 5 beb96dc7a3202fce3128f9642cc3fd1832bba20503126c1765d62dbc5dd14da6
+delayed 5 5 0 0 2 b5829ee685e0343beca8253ccefeb7b4b4d0faadbec6cb07a78f0395e514e1c9
+connected 12 12 0 0 18 78388630c68a0ef37154e2e20c6a9bf3bfcfa6b4c4c5c004289a8ac22d54f412
+total 4438 1157 1255 112 2622 valid 6962 invalid 12
+instruction coverage 736 of 736
+PASS

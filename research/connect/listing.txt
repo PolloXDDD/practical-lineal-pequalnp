@@ -1,0 +1,846 @@
+entry:
+    0  lt test n 336
+    1  bz test window
+    2  mov i 0
+    3  mov models 18446744073709551615
+    4  mov clause 0
+    5  bnz n small_next
+yes:
+    6  out 1
+    7  halt
+escape:
+    8  jump window
+small_next:
+    9  read32 x i
+   10  add i i 4
+   11  bz x small_end
+   12  lt test x 14
+   13  bz test window
+   14  shl target x 3
+   15  jumpreg target
+literal2:
+   16  or clause clause 18446744069414584320
+   17  read32 x i
+   18  add i i 4
+   19  bz x small_end
+   20  lt test x 14
+   21  bz test window
+   22  shl target x 3
+   23  jumpreg target
+literal3:
+   24  or clause clause 4294967295
+   25  read32 x i
+   26  add i i 4
+   27  bz x small_end
+   28  lt test x 14
+   29  bz test window
+   30  shl target x 3
+   31  jumpreg target
+literal4:
+   32  or clause clause 18446462603027742720
+   33  read32 x i
+   34  add i i 4
+   35  bz x small_end
+   36  lt test x 14
+   37  bz test window
+   38  shl target x 3
+   39  jumpreg target
+literal5:
+   40  or clause clause 281470681808895
+   41  read32 x i
+   42  add i i 4
+   43  bz x small_end
+   44  lt test x 14
+   45  bz test window
+   46  shl target x 3
+   47  jumpreg target
+literal6:
+   48  or clause clause 18374966859414961920
+   49  read32 x i
+   50  add i i 4
+   51  bz x small_end
+   52  lt test x 14
+   53  bz test window
+   54  shl target x 3
+   55  jumpreg target
+literal7:
+   56  or clause clause 71777214294589695
+   57  read32 x i
+   58  add i i 4
+   59  bz x small_end
+   60  lt test x 14
+   61  bz test window
+   62  shl target x 3
+   63  jumpreg target
+literal8:
+   64  or clause clause 17361641481138401520
+   65  read32 x i
+   66  add i i 4
+   67  bz x small_end
+   68  lt test x 14
+   69  bz test window
+   70  shl target x 3
+   71  jumpreg target
+literal9:
+   72  or clause clause 1085102592571150095
+   73  read32 x i
+   74  add i i 4
+   75  bz x small_end
+   76  lt test x 14
+   77  bz test window
+   78  shl target x 3
+   79  jumpreg target
+literal10:
+   80  or clause clause 14757395258967641292
+   81  read32 x i
+   82  add i i 4
+   83  bz x small_end
+   84  lt test x 14
+   85  bz test window
+   86  shl target x 3
+   87  jumpreg target
+literal11:
+   88  or clause clause 3689348814741910323
+   89  read32 x i
+   90  add i i 4
+   91  bz x small_end
+   92  lt test x 14
+   93  bz test window
+   94  shl target x 3
+   95  jumpreg target
+literal12:
+   96  or clause clause 12297829382473034410
+   97  read32 x i
+   98  add i i 4
+   99  bz x small_end
+  100  lt test x 14
+  101  bz test window
+  102  shl target x 3
+  103  jumpreg target
+literal13:
+  104  or clause clause 6148914691236517205
+  105  read32 x i
+  106  add i i 4
+  107  bz x small_end
+  108  lt test x 14
+  109  bz test window
+  110  shl target x 3
+  111  jumpreg target
+small_end:
+  112  and models models clause
+  113  bz models no
+  114  mov clause 0
+  115  lt test i n
+  116  bnz test small_next
+  117  out 1
+  118  halt
+window:
+  119  mov i 0
+  120  read32 x i
+  121  bz x no
+  122  mov models 18446744073709551615
+  123  mov link 0
+  124  mov mask 18446744069414584320
+  125  store link mask
+  126  add link link 1
+  127  mov mask 4294967295
+  128  store link mask
+  129  add link link 1
+  130  mov mask 18446462603027742720
+  131  store link mask
+  132  add link link 1
+  133  mov mask 281470681808895
+  134  store link mask
+  135  add link link 1
+  136  mov mask 18374966859414961920
+  137  store link mask
+  138  add link link 1
+  139  mov mask 71777214294589695
+  140  store link mask
+  141  add link link 1
+  142  mov mask 17361641481138401520
+  143  store link mask
+  144  add link link 1
+  145  mov mask 1085102592571150095
+  146  store link mask
+  147  add link link 1
+  148  mov mask 14757395258967641292
+  149  store link mask
+  150  add link link 1
+  151  mov mask 3689348814741910323
+  152  store link mask
+  153  add link link 1
+  154  mov mask 12297829382473034410
+  155  store link mask
+  156  add link link 1
+  157  mov mask 6148914691236517205
+  158  store link mask
+  159  eq test x 1
+  160  bnz test start_long
+  161  mov base 2
+  162  lt test x 14
+  163  bnz test short_head
+  164  and base x 4294967294
+short_head:
+  165  read32 x i
+  166  add i i 4
+short_head_code:
+  167  sub d x base
+  168  lt test d 12
+  169  bz test exit_short_head
+short_head_accept:
+  170  load clause d
+short_body0:
+  171  read32 x i
+  172  add i i 4
+short_body0_code:
+  173  sub d x base
+  174  lt test d 12
+  175  bz test exit_short_body
+short_body0_accept:
+  176  load mask d
+  177  or clause clause mask
+short_body1:
+  178  read32 x i
+  179  add i i 4
+short_body1_code:
+  180  sub d x base
+  181  lt test d 12
+  182  bz test exit_short_body
+short_body1_accept:
+  183  load mask d
+  184  or clause clause mask
+short_body2:
+  185  read32 x i
+  186  add i i 4
+short_body2_code:
+  187  sub d x base
+  188  lt test d 12
+  189  bz test exit_short_body
+short_body2_accept:
+  190  load mask d
+  191  or clause clause mask
+short_body3:
+  192  read32 x i
+  193  add i i 4
+short_body3_code:
+  194  sub d x base
+  195  lt test d 12
+  196  bz test exit_short_body
+short_body3_accept:
+  197  load mask d
+  198  or clause clause mask
+short_body4:
+  199  read32 x i
+  200  add i i 4
+short_body4_code:
+  201  sub d x base
+  202  lt test d 12
+  203  bz test exit_short_body
+short_body4_accept:
+  204  load mask d
+  205  or clause clause mask
+short_body5:
+  206  read32 x i
+  207  add i i 4
+short_body5_code:
+  208  sub d x base
+  209  lt test d 12
+  210  bz test exit_short_body
+short_body5_accept:
+  211  load mask d
+  212  or clause clause mask
+short_body6:
+  213  read32 x i
+  214  add i i 4
+short_body6_code:
+  215  sub d x base
+  216  lt test d 12
+  217  bz test exit_short_body
+short_body6_accept:
+  218  load mask d
+  219  or clause clause mask
+short_body7:
+  220  read32 x i
+  221  add i i 4
+short_body7_code:
+  222  sub d x base
+  223  lt test d 12
+  224  bz test exit_short_body
+short_body7_accept:
+  225  load mask d
+  226  or clause clause mask
+short_repeat:
+  227  jump short_body0
+exit_short_head:
+  228  bz x no
+  229  eq test x 1
+  230  bnz test long_head_payload
+  231  lt test d 14
+  232  bz test build
+  233  add base base 2
+  234  sub d d 2
+  235  shr tmp models 32
+  236  or models models tmp
+  237  and models models 4294967295
+  238  shl tmp models 16
+  239  or models models tmp
+  240  and models models 281470681808895
+  241  shl tmp models 8
+  242  or models models tmp
+  243  and models models 71777214294589695
+  244  shl tmp models 4
+  245  or models models tmp
+  246  and models models 1085102592571150095
+  247  shl tmp models 2
+  248  or models models tmp
+  249  and models models 3689348814741910323
+  250  shl tmp models 1
+  251  or models models tmp
+  252  and models models 6148914691236517205
+  253  shl tmp models 1
+  254  or models models tmp
+  255  jump short_head_accept
+exit_short_body:
+  256  bz x short_end
+  257  eq test x 1
+  258  bnz test long_body0_payload
+  259  lt test d 14
+  260  bz test build
+  261  add base base 2
+  262  sub d d 2
+  263  and clause clause models
+  264  shr tmp clause 32
+  265  or clause clause tmp
+  266  and clause clause 4294967295
+  267  shl tmp clause 16
+  268  or clause clause tmp
+  269  and clause clause 281470681808895
+  270  shl tmp clause 8
+  271  or clause clause tmp
+  272  and clause clause 71777214294589695
+  273  shl tmp clause 4
+  274  or clause clause tmp
+  275  and clause clause 1085102592571150095
+  276  shl tmp clause 2
+  277  or clause clause tmp
+  278  and clause clause 3689348814741910323
+  279  shl tmp clause 1
+  280  or clause clause tmp
+  281  and clause clause 6148914691236517205
+  282  shl tmp clause 1
+  283  or clause clause tmp
+  284  shr tmp models 32
+  285  or models models tmp
+  286  and models models 4294967295
+  287  shl tmp models 16
+  288  or models models tmp
+  289  and models models 281470681808895
+  290  shl tmp models 8
+  291  or models models tmp
+  292  and models models 71777214294589695
+  293  shl tmp models 4
+  294  or models models tmp
+  295  and models models 1085102592571150095
+  296  shl tmp models 2
+  297  or models models tmp
+  298  and models models 3689348814741910323
+  299  shl tmp models 1
+  300  or models models tmp
+  301  and models models 6148914691236517205
+  302  shl tmp models 1
+  303  or models models tmp
+  304  jump short_body0_accept
+short_end:
+  305  and models models clause
+  306  lt test i n
+  307  bnz test short_head
+  308  bz models no
+  309  out 1
+  310  halt
+start_long:
+  311  mov base 4294967296
+long_head:
+  312  read32 x i
+  313  add i i 4
+  314  eq test x 1
+  315  bz test exit_long_head
+long_head_payload:
+  316  read32 x i
+  317  add i i 4
+  318  sub d x base
+  319  and d d 2147483647
+  320  lt test d 12
+  321  bz test slide_long_head
+long_head_accept:
+  322  add expect base d
+  323  shr expect expect 31
+long_head_digit:
+  324  read32 x i
+  325  add i i 4
+  326  sub tmp x expect
+  327  and tmp tmp 2147483647
+  328  bnz tmp build
+  329  shr expect expect 31
+  330  shr x x 31
+  331  bnz x long_head_digit
+  332  bnz expect build
+  333  load clause d
+long_body0:
+  334  read32 x i
+  335  add i i 4
+  336  eq test x 1
+  337  bz test exit_long_body
+long_body0_payload:
+  338  read32 x i
+  339  add i i 4
+  340  sub d x base
+  341  and d d 2147483647
+  342  lt test d 12
+  343  bz test slide_long_body
+long_body0_accept:
+  344  add expect base d
+  345  shr expect expect 31
+long_body0_digit:
+  346  read32 x i
+  347  add i i 4
+  348  sub tmp x expect
+  349  and tmp tmp 2147483647
+  350  bnz tmp build
+  351  shr expect expect 31
+  352  shr x x 31
+  353  bnz x long_body0_digit
+  354  bnz expect build
+  355  load mask d
+  356  or clause clause mask
+long_body1:
+  357  read32 x i
+  358  add i i 4
+  359  eq test x 1
+  360  bz test exit_long_body
+long_body1_payload:
+  361  read32 x i
+  362  add i i 4
+  363  sub d x base
+  364  and d d 2147483647
+  365  lt test d 12
+  366  bz test slide_long_body
+long_body1_accept:
+  367  add expect base d
+  368  shr expect expect 31
+long_body1_digit:
+  369  read32 x i
+  370  add i i 4
+  371  sub tmp x expect
+  372  and tmp tmp 2147483647
+  373  bnz tmp build
+  374  shr expect expect 31
+  375  shr x x 31
+  376  bnz x long_body1_digit
+  377  bnz expect build
+  378  load mask d
+  379  or clause clause mask
+long_body2:
+  380  read32 x i
+  381  add i i 4
+  382  eq test x 1
+  383  bz test exit_long_body
+long_body2_payload:
+  384  read32 x i
+  385  add i i 4
+  386  sub d x base
+  387  and d d 2147483647
+  388  lt test d 12
+  389  bz test slide_long_body
+long_body2_accept:
+  390  add expect base d
+  391  shr expect expect 31
+long_body2_digit:
+  392  read32 x i
+  393  add i i 4
+  394  sub tmp x expect
+  395  and tmp tmp 2147483647
+  396  bnz tmp build
+  397  shr expect expect 31
+  398  shr x x 31
+  399  bnz x long_body2_digit
+  400  bnz expect build
+  401  load mask d
+  402  or clause clause mask
+long_body3:
+  403  read32 x i
+  404  add i i 4
+  405  eq test x 1
+  406  bz test exit_long_body
+long_body3_payload:
+  407  read32 x i
+  408  add i i 4
+  409  sub d x base
+  410  and d d 2147483647
+  411  lt test d 12
+  412  bz test slide_long_body
+long_body3_accept:
+  413  add expect base d
+  414  shr expect expect 31
+long_body3_digit:
+  415  read32 x i
+  416  add i i 4
+  417  sub tmp x expect
+  418  and tmp tmp 2147483647
+  419  bnz tmp build
+  420  shr expect expect 31
+  421  shr x x 31
+  422  bnz x long_body3_digit
+  423  bnz expect build
+  424  load mask d
+  425  or clause clause mask
+long_body4:
+  426  read32 x i
+  427  add i i 4
+  428  eq test x 1
+  429  bz test exit_long_body
+long_body4_payload:
+  430  read32 x i
+  431  add i i 4
+  432  sub d x base
+  433  and d d 2147483647
+  434  lt test d 12
+  435  bz test slide_long_body
+long_body4_accept:
+  436  add expect base d
+  437  shr expect expect 31
+long_body4_digit:
+  438  read32 x i
+  439  add i i 4
+  440  sub tmp x expect
+  441  and tmp tmp 2147483647
+  442  bnz tmp build
+  443  shr expect expect 31
+  444  shr x x 31
+  445  bnz x long_body4_digit
+  446  bnz expect build
+  447  load mask d
+  448  or clause clause mask
+long_body5:
+  449  read32 x i
+  450  add i i 4
+  451  eq test x 1
+  452  bz test exit_long_body
+long_body5_payload:
+  453  read32 x i
+  454  add i i 4
+  455  sub d x base
+  456  and d d 2147483647
+  457  lt test d 12
+  458  bz test slide_long_body
+long_body5_accept:
+  459  add expect base d
+  460  shr expect expect 31
+long_body5_digit:
+  461  read32 x i
+  462  add i i 4
+  463  sub tmp x expect
+  464  and tmp tmp 2147483647
+  465  bnz tmp build
+  466  shr expect expect 31
+  467  shr x x 31
+  468  bnz x long_body5_digit
+  469  bnz expect build
+  470  load mask d
+  471  or clause clause mask
+long_body6:
+  472  read32 x i
+  473  add i i 4
+  474  eq test x 1
+  475  bz test exit_long_body
+long_body6_payload:
+  476  read32 x i
+  477  add i i 4
+  478  sub d x base
+  479  and d d 2147483647
+  480  lt test d 12
+  481  bz test slide_long_body
+long_body6_accept:
+  482  add expect base d
+  483  shr expect expect 31
+long_body6_digit:
+  484  read32 x i
+  485  add i i 4
+  486  sub tmp x expect
+  487  and tmp tmp 2147483647
+  488  bnz tmp build
+  489  shr expect expect 31
+  490  shr x x 31
+  491  bnz x long_body6_digit
+  492  bnz expect build
+  493  load mask d
+  494  or clause clause mask
+long_body7:
+  495  read32 x i
+  496  add i i 4
+  497  eq test x 1
+  498  bz test exit_long_body
+long_body7_payload:
+  499  read32 x i
+  500  add i i 4
+  501  sub d x base
+  502  and d d 2147483647
+  503  lt test d 12
+  504  bz test slide_long_body
+long_body7_accept:
+  505  add expect base d
+  506  shr expect expect 31
+long_body7_digit:
+  507  read32 x i
+  508  add i i 4
+  509  sub tmp x expect
+  510  and tmp tmp 2147483647
+  511  bnz tmp build
+  512  shr expect expect 31
+  513  shr x x 31
+  514  bnz x long_body7_digit
+  515  bnz expect build
+  516  load mask d
+  517  or clause clause mask
+long_repeat:
+  518  jump long_body0
+exit_long_head:
+  519  bz x no
+  520  jump short_head_code
+slide_long_head:
+  521  lt test d 14
+  522  bz test build
+  523  add base base 2
+  524  sub d d 2
+  525  shr tmp models 32
+  526  or models models tmp
+  527  and models models 4294967295
+  528  shl tmp models 16
+  529  or models models tmp
+  530  and models models 281470681808895
+  531  shl tmp models 8
+  532  or models models tmp
+  533  and models models 71777214294589695
+  534  shl tmp models 4
+  535  or models models tmp
+  536  and models models 1085102592571150095
+  537  shl tmp models 2
+  538  or models models tmp
+  539  and models models 3689348814741910323
+  540  shl tmp models 1
+  541  or models models tmp
+  542  and models models 6148914691236517205
+  543  shl tmp models 1
+  544  or models models tmp
+  545  jump long_head_accept
+exit_long_body:
+  546  bz x long_end
+  547  jump short_body0_code
+slide_long_body:
+  548  lt test d 14
+  549  bz test build
+  550  add base base 2
+  551  sub d d 2
+  552  and clause clause models
+  553  shr tmp clause 32
+  554  or clause clause tmp
+  555  and clause clause 4294967295
+  556  shl tmp clause 16
+  557  or clause clause tmp
+  558  and clause clause 281470681808895
+  559  shl tmp clause 8
+  560  or clause clause tmp
+  561  and clause clause 71777214294589695
+  562  shl tmp clause 4
+  563  or clause clause tmp
+  564  and clause clause 1085102592571150095
+  565  shl tmp clause 2
+  566  or clause clause tmp
+  567  and clause clause 3689348814741910323
+  568  shl tmp clause 1
+  569  or clause clause tmp
+  570  and clause clause 6148914691236517205
+  571  shl tmp clause 1
+  572  or clause clause tmp
+  573  shr tmp models 32
+  574  or models models tmp
+  575  and models models 4294967295
+  576  shl tmp models 16
+  577  or models models tmp
+  578  and models models 281470681808895
+  579  shl tmp models 8
+  580  or models models tmp
+  581  and models models 71777214294589695
+  582  shl tmp models 4
+  583  or models models tmp
+  584  and models models 1085102592571150095
+  585  shl tmp models 2
+  586  or models models tmp
+  587  and models models 3689348814741910323
+  588  shl tmp models 1
+  589  or models models tmp
+  590  and models models 6148914691236517205
+  591  shl tmp models 1
+  592  or models models tmp
+  593  jump long_body0_accept
+long_end:
+  594  and models models clause
+  595  lt test i n
+  596  bnz test long_head
+  597  bz models no
+  598  out 1
+  599  halt
+no:
+  600  out 0
+  601  halt
+build:
+  602  mov i 0
+  603  mov end 0
+  604  mov k 0
+  605  mov zero 0
+  606  mov one 1
+  607  add root n n
+  608  mov free root
+  609  store free zero
+  610  add free free 1
+  611  store free zero
+  612  add free free 1
+  613  store free zero
+  614  add free free 1
+parse:
+  615  read32 x i
+  616  add i i 4
+  617  bz x put
+  618  mov node root
+  619  eq long x 1
+  620  bz long first
+  621  read32 x i
+  622  add i i 4
+first:
+  623  and sign x 1
+  624  sub x x sign
+limb:
+  625  shr more x 31
+  626  mov left 32
+trie:
+  627  and bit x 1
+  628  shr x x 1
+  629  add link node bit
+  630  load node link
+  631  bnz node known
+  632  mov node free
+  633  store link node
+  634  store free zero
+  635  add free free 1
+  636  store free zero
+  637  add free free 1
+  638  store free zero
+  639  add free free 1
+known:
+  640  sub left left 1
+  641  bnz left trie
+  642  and more more long
+  643  bz more terminal
+  644  read32 x i
+  645  add i i 4
+  646  jump limb
+terminal:
+  647  add link node 2
+  648  load id link
+  649  bnz id number
+  650  add k k 1
+  651  mov id k
+  652  store link id
+number:
+  653  shl x id 1
+  654  or x x sign
+put:
+  655  store end x
+  656  add end end 1
+  657  lt test i n
+  658  bnz test parse
+  659  mov table free
+  660  add link table 2
+  661  mov mask 12297829382473034410
+  662  store link mask
+  663  add link table 3
+  664  mov mask 6148914691236517205
+  665  store link mask
+  666  add link table 4
+  667  mov mask 14757395258967641292
+  668  store link mask
+  669  add link table 5
+  670  mov mask 3689348814741910323
+  671  store link mask
+  672  add link table 6
+  673  mov mask 17361641481138401520
+  674  store link mask
+  675  add link table 7
+  676  mov mask 1085102592571150095
+  677  store link mask
+  678  add link table 8
+  679  mov mask 18374966859414961920
+  680  store link mask
+  681  add link table 9
+  682  mov mask 71777214294589695
+  683  store link mask
+  684  add link table 10
+  685  mov mask 18446462603027742720
+  686  store link mask
+  687  add link table 11
+  688  mov mask 281470681808895
+  689  store link mask
+  690  mov depth 5
+node:
+  691  mov i 0
+  692  mov models 18446744073709551615
+  693  mov clause 0
+visit:
+  694  load x i
+  695  add i i 1
+  696  bz x delimiter
+  697  lt test x 12
+  698  bz test tail
+  699  add link table x
+  700  load mask link
+  701  or clause clause mask
+  702  jump visit
+tail:
+  703  shr id x 1
+  704  and sign x 1
+  705  lt test depth id
+  706  bnz test unknown
+  707  add link n id
+  708  load val link
+  709  eq test val sign
+  710  bnz test visit
+hit:
+  711  mov clause 18446744073709551615
+  712  jump visit
+unknown:
+  713  bz sign hit
+  714  or clause clause 18446744069414584320
+  715  jump visit
+delimiter:
+  716  and models models clause
+  717  bz models backtrack
+  718  mov clause 0
+  719  lt test i end
+  720  bnz test visit
+  721  and test models 4294967295
+  722  bnz test yes
+  723  add depth depth 1
+  724  add link n depth
+  725  store link zero
+  726  jump node
+backtrack:
+  727  eq test depth 5
+  728  bnz test no
+  729  add link n depth
+  730  load val link
+  731  bz val flip
+  732  sub depth depth 1
+  733  jump backtrack
+flip:
+  734  store link one
+  735  jump node
