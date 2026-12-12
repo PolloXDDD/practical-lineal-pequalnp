@@ -1,0 +1,39 @@
+rows {"binary": 3869, "branched": 0, "cases": 4096, "max_depth": 0, "max_nodes": 3, "predicates": 0, "resource_open": 2741, "resource_sat": 14, "resource_unsat": 168, "sat": 2397, "unsat": 1699} ce7f794343e130effb3f392c1f7fb2419f38432eb3f066195d7fc26ff41665dc
+ordered-two {"binary": 3264, "branched": 0, "cases": 204205, "max_depth": 2, "max_nodes": 3, "predicates": 0, "resource_open": 0, "resource_sat": 320, "resource_unsat": 0, "sat": 117557, "unsat": 86648} 0a88afe112432988c513332354534c8d390b99139e0fa67035e1ca635c336c02
+subsets-three {"binary": 5594, "branched": 5666, "cases": 83682, "max_depth": 3, "max_nodes": 6, "predicates": 1140639, "resource_open": 0, "resource_sat": 92, "resource_unsat": 0, "sat": 67593, "unsat": 16089} af4c5133a0164eaf8f036f99a00be6e2b945cd141b63c52e032f43c4bdca5f8d
+width-three {"binary": 75, "branched": 168, "cases": 512, "max_depth": 3, "max_nodes": 7, "predicates": 30849, "resource_open": 0, "resource_sat": 0, "resource_unsat": 0, "sat": 510, "unsat": 2} 39d8d3fc9f563296942fcf06e99ac0005cac4f33f396b4d2a973cd18500b0930
+random-4d41544348 {"binary": 444, "branched": 4241, "cases": 10000, "max_depth": 10, "max_nodes": 62, "predicates": 0, "resource_open": 0, "resource_sat": 0, "resource_unsat": 1, "sat": 7777, "unsat": 2223} 18161f77b8abb4824186894ac31c49debb93ab78460a6cd1ee6f2e9211f61e91
+dags {"binary": 0, "branched": 0, "cases": 16384, "max_depth": 0, "max_nodes": 1, "predicates": 262144, "resource_open": 0, "resource_sat": 0, "resource_unsat": 0, "sat": 11712, "unsat": 4672} 7951e8168e21a7e2b5dd00cd08886761d2a8569964ed0532671e91e63eb4b129
+special {"binary": 8, "branched": 0, "cases": 30, "max_depth": 0, "max_nodes": 1, "predicates": 0, "resource_open": 0, "resource_sat": 0, "resource_unsat": 0, "sat": 15, "unsat": 15} e500dbc02edb13971c4de625209878b7f9242ef641d72ddd210d744753353b9d
+diamond-orders 2 5040 195 564
+diamond-orders 3 3628800 459 3987
+resource-examples 32
+delayed 0 0 0 147 3 1512
+delayed 0 0 1 147 3 1512
+delayed 0 1 0 137 2 747
+delayed 0 1 1 137 2 747
+delayed 1 0 0 218 12 6375
+delayed 1 0 1 218 11 1656
+delayed 1 1 0 208 11 4944
+delayed 1 1 1 208 5 1302
+delayed 2 0 0 317 39 24789
+delayed 2 0 1 317 11 2211
+delayed 2 1 0 307 38 21840
+delayed 2 1 1 307 10 2484
+delayed 3 0 0 439 120 91674
+delayed 3 0 1 439 11 2766
+delayed 3 1 0 426 119 84651
+delayed 3 1 1 426 15 4065
+delayed 4 0 0 531 363 327426
+delayed 4 0 1 531 11 3321
+delayed 4 1 0 518 362 308661
+delayed 4 1 1 518 20 6045
+delayed 5 0 0 623 1092 1140141
+delayed 5 0 1 623 11 3876
+delayed 5 1 0 610 1091 1086630
+delayed 5 1 1 610 25 8424
+delayed 6 0 0 715 3279 3894831
+delayed 6 0 1 715 11 4431
+delayed 6 1 0 702 3278 3737562
+delayed 6 1 1 702 30 11202
+verified 318969
