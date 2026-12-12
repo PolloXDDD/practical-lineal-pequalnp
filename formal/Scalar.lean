@@ -267,6 +267,19 @@ def regList (s : State R P) := enumerate R (fun i => (s.regs i).val)
 theorem regMem (s : State R P) (i : Fin R) : (s.regs i).val ∈ regList s :=
   enumContains R (fun j => (s.regs j).val) i
 
+/-- Every initial register contains only zero or the input length. -/
+theorem bootOrigin (p : Program R P) (n i : Nat) (h : i ∈ regList (boot p n)) :
+    i = 0 ∨ i = n := by
+  obtain ⟨j,e⟩ := enumOrigin R _ i h
+  change i = ((boot p n).regs j).val at e
+  unfold boot at e
+  dsimp only at e
+  by_cases same : j.val = p.lengthReg.val
+  · rw [ite_eq_left same] at e
+    exact .inr e
+  · rw [ite_eq_right same] at e
+    exact .inl e
+
 theorem assignFresh (s : State R P) (dst : Fin R) (v : Word s.len)
     (next : s.pc.val < P) (j : Nat) (h : j ∈ regList (assign s dst v next)) :
     j ∈ regList s ∨ j = v.val := by

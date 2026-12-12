@@ -257,7 +257,7 @@ private theorem delete_one {x : Nat} {xs : List Nat} (hit : x ∈ xs) :
       exact List.mem_cons_self
     · exact List.mem_cons_of_mem a (keep y ne h')
 
-private theorem enough_space {s t : List Nat} (nd : s.Nodup)
+theorem enough_space {s t : List Nat} (nd : s.Nodup)
     (covered : ∀ i ∈ s, i ∈ t) : s.length ≤ t.length := by
   induction s generalizing t with
   | nil => exact Nat.zero_le _
