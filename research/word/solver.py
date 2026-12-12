@@ -66,6 +66,11 @@ def solve(data: bytes) -> bool:
     answer = fast(data)
     if answer is not None:
         return answer
+    return continuation(data)
+
+
+def continuation(data: bytes) -> bool:
+    """Exact continuation shared by word front ends on valid inputs."""
     tape, k = normalize(data)
     assigned = bytearray(max(5, k) + 1)
     depth = 5

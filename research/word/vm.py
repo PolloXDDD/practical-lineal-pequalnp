@@ -21,8 +21,8 @@ class Run:
 
 
 @lru_cache(maxsize=1)
-def compile_code():
-    p = assemble()
+def compile_code(build=assemble):
+    p = build()
     reg = p.registers
     result = []
     # A source is either a register index or -(1+constant).
@@ -47,11 +47,16 @@ def compile_code():
     return tuple(result)
 
 
-def execute(data: bytes) -> Run:
-    """The theorem concerns valid binary streams. Call decode separately for validation."""
+def execute(data: bytes, build=assemble, direct_overhead=8, *, modulo_sub=False) -> Run:
+    """Execute a fixed program on valid binary streams.
+
+    Defaults assert the earlier first-pass bound and check for wraparound.
+    Programs with a separate path ledger can set direct_overhead=None.
+    Set modulo_sub=True to enable deliberate unsigned modular subtraction.
+    """
     n = len(data)
-    p = assemble()
-    code = compile_code()
+    p = build()
+    code = compile_code(build)
     w = max(64, (256 * (n + 2) - 1).bit_length())
     top = (1 << w) - 1
     r = [0] * len(p.registers)
@@ -99,7 +104,7 @@ def execute(data: bytes) -> Run:
             elif op == "add":
                 u = a + b
             elif op == "sub":
-                u = a - b
+                u = (a - b) & top if modulo_sub else a - b
             elif op == "eq":
                 u = int(a == b)
             elif op == "lt":
@@ -120,7 +125,7 @@ def execute(data: bytes) -> Run:
     result = Run(answer, sum(hits), len(mem), hits[p.labels["node"]], tuple(hits))
     if mem and max(mem) >= 26 * n + 15:
         raise AssertionError("space bound failed")
-    if result.direct and (result.work or result.steps > 2 * n + 8):
+    if direct_overhead is not None and result.direct and (result.work or result.steps > 2 * n + direct_overhead):
         raise AssertionError("direct bound failed")
     return result
 

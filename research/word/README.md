@@ -131,7 +131,7 @@ displayed bound. This exponential term remains the main research gap.
 
 ## Equivalence and evidence
 
-[Python](solver.py) and [C++17](solver.cpp) implement the same sequence
+[Python](solver.py) and [C++17](solver.cpp) with its [shared search](search.hpp) implement the same sequence
 of states as the [interpreter](vm.py) at word, trie, clause and node
 boundaries. In C++ the truth columns are generated from assignments.
 Python and the listing use the explicit five constants. Native byte reads
