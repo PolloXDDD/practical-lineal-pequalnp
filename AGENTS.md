@@ -66,3 +66,12 @@ report the exact scope and keep studying the mathematical decision problem.
 Do not reprice a failed algorithm to declare success. Check Lean theorem
 statements as well as their dependencies, and identify which translations
 between mathematics, encoded input and executable code remain unverified.
+
+## Current priority
+
+Pursue the positive 2n+10 result on realistic input and instruction
+configurations, including ordinary packed loads. Keep the root README
+focused on the open objective, constructive advances and remaining work.
+Keep configuration-specific lower bounds in their technical notes. State
+precisely which assumptions change when moving between models, and charge
+any conversion or dispatch used on unrestricted input.

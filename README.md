@@ -1,36 +1,40 @@
-# General SAT research
+# Linear-time SAT research
 
-**P versus NP remains open.** No polynomial-time SAT solver has been found
-here. The requested cap of **2n + 10 instructions is impossible in the
-repository's fixed scalar byte model**, even with unlimited working storage.
-The conclusion depends on the input and instruction conventions. It does
-not exclude a larger linear constant or a different input interface.
+**Open goal — decide general SAT in at most 2n + 10 instructions and
+O(n) space.** The algorithm must be deterministic and exact on both SAT and
+UNSAT inputs. Here n is the full encoded length in bytes. No algorithm
+in this repository yet proves the general bound or settles P versus NP.
 
-[The finite-program proof](formal/Scalar.lean) counts input reads, register
-addresses and loop control. The [stronger theorem](formal/Compact.lean)
-works at every length n ≥ 21 and gives an explicit test. A program of P
-instructions fails the requested bound in the worst case whenever
-**2n > 65P + 54**. The base formula needs only variable 1. Its first clause
-contains repeated positive 1s and its second clause forces 1 false. Even
-changing a space in `1 1` to produce the legal variable `111` can make the
-formula SAT. [Read the proof and scope](formal/README.md#every-byte-length-using-only-three-small-identifiers).
+## What we are building
 
-The same obstruction holds for [short Horn clauses at every sufficiently
-large input length](research/ram/README.md). A [packed input experiment](research/packed/README.md)
-shows how eight-byte reads can meet the cap on a specific promise. That
-program fails on other valid inputs.
+The current priority is to **reach the bound** on an ordinary machine with
+word loads. We count address arithmetic, all input processing, control flow,
+working storage, arithmetic at the precision used, output and termination.
+The [model notes](MODEL.md) distinguish different instruction sets.
+A result about one RAM configuration does not carry over automatically to
+another.
 
-## Reproduce and continue
+| Research direction | What is established | What remains |
+|---|---|---|
+| [Eight-byte input loads](research/challenge/README.md) | An explicit program fits the budget for a restricted family of two-clause files. | Extend coverage and account for recognizing a fast case on unrestricted input. |
+| [Signed variable substitutions](research/blocks/PLAN.md) | [Lean checks](formal/Blocks.lean) a decision-preserving rule with exceptions witnessed by pairs of clauses. | Bound the cost of the resulting search over all formulas. |
+| [General SAT reference](reference/README.md) | Python, C++ and a [fully costed instruction listing](reference/ram/README.md) agree in differential tests. Lean proves the mathematical search correct. | Its worst case is exponential in the number of used variables. |
 
-* [Research objectives and continuity protocol](AGENTS.md)
-* [Input, machine and operation costs](MODEL.md)
-* [Research register](research/INDEX.md)
-* [Lean 4 verification](formal/README.md) of the instruction bound and an
-  exact reference search with an exponential worst case for both outcomes
-* [Current checkpoint](checkpoints/2026-12-12-scalar.md)
-* [Resume checkpoint](checkpoints/2026-12-12-resume.md) and
-  [initial checkpoint](checkpoints/2026-12-11-start.md)
+## Verify and resume
 
-With Python 3 and Lean 4.36.0 on the path, run `python3 formal/check.py`
-from the root. No paper or paper PDF will be produced before all discovery,
-implementation, proof and verification requirements are satisfied.
+* [Research objective and working protocol](AGENTS.md)
+* [Research register](research/INDEX.md) with proofs, algorithms and counterexamples
+* [Lean 4 verification](formal/README.md)
+* [Latest checkpoint](checkpoints/2026-12-12-packed.md)
+* [Earlier checkpoints](checkpoints/)
+
+From the root with Python 3, a C++17 compiler and Lean 4.36.0 on PATH, run
+
+```sh
+python3 formal/check.py
+python3 -m reference.check --quick --lean --sanitize
+python3 -m research.challenge.check
+```
+
+Scientific publication remains gated on a complete algorithm, cost proof,
+paired implementations and corresponding formal verification.
