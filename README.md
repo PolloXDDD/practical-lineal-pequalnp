@@ -6,6 +6,9 @@ The goal is an exact deterministic solver with worst-case cost at most
 for the research protocol. This repository records partial results and
 falsifiable approaches. No paper is scheduled before all gates pass.
 
+- [Resume checkpoint and reproduction](checkpoints/2026-12-12-resume.md)
+- [Research register](research/INDEX.md)
+- [Lean 4 proofs for the exponential reference search](formal/README.md)
 - [Starting checkpoint](checkpoints/2026-12-11-start.md)
 - [Problem, encoding and cost model](MODEL.md)
 
