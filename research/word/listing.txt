@@ -1,0 +1,290 @@
+entry:
+    0  mov i 0
+    1  mov models 18446744073709551615
+    2  mov clause 0
+    3  bnz n next
+yes:
+    4  out 1
+    5  halt
+no:
+    6  out 0
+    7  halt
+escape:
+    8  jump build
+next:
+    9  read32 x i
+   10  add i i 4
+   11  bz x endclause
+   12  lt test x 12
+   13  bz test outside
+   14  shl target x 3
+   15  jumpreg target
+literal2:
+   16  or clause clause 12297829382473034410
+   17  read32 x i
+   18  add i i 4
+   19  bz x endclause
+   20  lt test x 12
+   21  bz test outside
+   22  shl target x 3
+   23  jumpreg target
+literal3:
+   24  or clause clause 6148914691236517205
+   25  read32 x i
+   26  add i i 4
+   27  bz x endclause
+   28  lt test x 12
+   29  bz test outside
+   30  shl target x 3
+   31  jumpreg target
+literal4:
+   32  or clause clause 14757395258967641292
+   33  read32 x i
+   34  add i i 4
+   35  bz x endclause
+   36  lt test x 12
+   37  bz test outside
+   38  shl target x 3
+   39  jumpreg target
+literal5:
+   40  or clause clause 3689348814741910323
+   41  read32 x i
+   42  add i i 4
+   43  bz x endclause
+   44  lt test x 12
+   45  bz test outside
+   46  shl target x 3
+   47  jumpreg target
+literal6:
+   48  or clause clause 17361641481138401520
+   49  read32 x i
+   50  add i i 4
+   51  bz x endclause
+   52  lt test x 12
+   53  bz test outside
+   54  shl target x 3
+   55  jumpreg target
+literal7:
+   56  or clause clause 1085102592571150095
+   57  read32 x i
+   58  add i i 4
+   59  bz x endclause
+   60  lt test x 12
+   61  bz test outside
+   62  shl target x 3
+   63  jumpreg target
+literal8:
+   64  or clause clause 18374966859414961920
+   65  read32 x i
+   66  add i i 4
+   67  bz x endclause
+   68  lt test x 12
+   69  bz test outside
+   70  shl target x 3
+   71  jumpreg target
+literal9:
+   72  or clause clause 71777214294589695
+   73  read32 x i
+   74  add i i 4
+   75  bz x endclause
+   76  lt test x 12
+   77  bz test outside
+   78  shl target x 3
+   79  jumpreg target
+literal10:
+   80  or clause clause 18446462603027742720
+   81  read32 x i
+   82  add i i 4
+   83  bz x endclause
+   84  lt test x 12
+   85  bz test outside
+   86  shl target x 3
+   87  jumpreg target
+literal11:
+   88  or clause clause 281470681808895
+   89  read32 x i
+   90  add i i 4
+   91  bz x endclause
+   92  lt test x 12
+   93  bz test outside
+   94  shl target x 3
+   95  jumpreg target
+outside:
+   96  and sign x 1
+   97  bnz sign negative
+   98  or clause clause 18446744073709486080
+   99  read32 x i
+  100  add i i 4
+  101  bz x endclause
+  102  lt test x 12
+  103  bz test outside
+  104  shl target x 3
+  105  jumpreg target
+negative:
+  106  or clause clause 18446744069414649855
+  107  read32 x i
+  108  add i i 4
+  109  bz x endclause
+  110  lt test x 12
+  111  bz test outside
+  112  shl target x 3
+  113  jumpreg target
+endclause:
+  114  and models models clause
+  115  bz models no
+  116  mov clause 0
+  117  lt test i n
+  118  bnz test next
+  119  and test models 4294967295
+  120  bnz test yes
+build:
+  121  mov i 0
+  122  mov end 0
+  123  mov k 0
+  124  mov zero 0
+  125  mov one 1
+  126  add root n n
+  127  mov free root
+  128  store free zero
+  129  add free free 1
+  130  store free zero
+  131  add free free 1
+  132  store free zero
+  133  add free free 1
+parse:
+  134  read32 x i
+  135  add i i 4
+  136  bz x put
+  137  mov node root
+  138  eq long x 1
+  139  bz long first
+  140  read32 x i
+  141  add i i 4
+first:
+  142  and sign x 1
+  143  sub x x sign
+limb:
+  144  shr more x 31
+  145  mov left 32
+trie:
+  146  and bit x 1
+  147  shr x x 1
+  148  add link node bit
+  149  load node link
+  150  bnz node known
+  151  mov node free
+  152  store link node
+  153  store free zero
+  154  add free free 1
+  155  store free zero
+  156  add free free 1
+  157  store free zero
+  158  add free free 1
+known:
+  159  sub left left 1
+  160  bnz left trie
+  161  and more more long
+  162  bz more terminal
+  163  read32 x i
+  164  add i i 4
+  165  jump limb
+terminal:
+  166  add link node 2
+  167  load id link
+  168  bnz id number
+  169  add k k 1
+  170  mov id k
+  171  store link id
+number:
+  172  shl x id 1
+  173  or x x sign
+put:
+  174  store end x
+  175  add end end 1
+  176  lt test i n
+  177  bnz test parse
+  178  mov table free
+  179  add link table 2
+  180  mov mask 12297829382473034410
+  181  store link mask
+  182  add link table 3
+  183  mov mask 6148914691236517205
+  184  store link mask
+  185  add link table 4
+  186  mov mask 14757395258967641292
+  187  store link mask
+  188  add link table 5
+  189  mov mask 3689348814741910323
+  190  store link mask
+  191  add link table 6
+  192  mov mask 17361641481138401520
+  193  store link mask
+  194  add link table 7
+  195  mov mask 1085102592571150095
+  196  store link mask
+  197  add link table 8
+  198  mov mask 18374966859414961920
+  199  store link mask
+  200  add link table 9
+  201  mov mask 71777214294589695
+  202  store link mask
+  203  add link table 10
+  204  mov mask 18446462603027742720
+  205  store link mask
+  206  add link table 11
+  207  mov mask 281470681808895
+  208  store link mask
+  209  mov depth 5
+node:
+  210  mov i 0
+  211  mov models 18446744073709551615
+  212  mov clause 0
+visit:
+  213  load x i
+  214  add i i 1
+  215  bz x delimiter
+  216  lt test x 12
+  217  bz test tail
+  218  add link table x
+  219  load mask link
+  220  or clause clause mask
+  221  jump visit
+tail:
+  222  shr id x 1
+  223  and sign x 1
+  224  lt test depth id
+  225  bnz test unknown
+  226  add link n id
+  227  load val link
+  228  eq test val sign
+  229  bnz test visit
+hit:
+  230  mov clause 18446744073709551615
+  231  jump visit
+unknown:
+  232  bz sign hit
+  233  or clause clause 18446744069414584320
+  234  jump visit
+delimiter:
+  235  and models models clause
+  236  bz models backtrack
+  237  mov clause 0
+  238  lt test i end
+  239  bnz test visit
+  240  and test models 4294967295
+  241  bnz test yes
+  242  add depth depth 1
+  243  add link n depth
+  244  store link zero
+  245  jump node
+backtrack:
+  246  eq test depth 5
+  247  bnz test no
+  248  add link n depth
+  249  load val link
+  250  bz val flip
+  251  sub depth depth 1
+  252  jump backtrack
+flip:
+  253  store link one
+  254  jump node
