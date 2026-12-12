@@ -1,0 +1,21 @@
+Differential records including repeats
+domain UNSAT SAT
+compact 18 19664
+changes 129 8321
+extended 20 12200
+large 5 15
+n mod 8 [0, 1, 2, 3, 4, 5, 6, 7]
+sha256 355125dff2dff3fa2aa061d57a538c3f9a681bd062cb69351e9d138928d7dc38
+n base_sensitive scalar_min_P128 cap packed_base
+21 1 0 52 23
+22 1 0 54 24
+31 11 8 72 29
+32 11 10 74 36
+4187 4167 8384 8384 3149
+4188 4167 8387 8386 3150
+4189 4169 8389 8388 3149
+100000 99979 201508 200010 75012
+100001 99981 201510 200012 75011
+Outside earlier packed promise: merging 1 1 into 111 is missed.
+Outside new packed promise: changing the negative unit to -2 is missed.
+PASS
