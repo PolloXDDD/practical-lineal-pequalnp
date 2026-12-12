@@ -1,0 +1,17 @@
+Differential records (including repeats)
+UNSAT 50 SAT 457488 tail residues [0, 1, 2, 3, 4, 5, 6, 7]
+sha256 788d32545b7d184ae1115577cdfa8ebbcde1c4d7b8077d3ce7680c2698b7842e
+Base family, all ones
+d n loads steps cap
+1 19 2 36 48
+2 25 3 45 60
+4 43 5 63 96
+8 103 12 126 216
+16 319 39 369 648
+64 4303 537 4851 8616
+128 16783 2097 18891 33576
+256 66319 8289 74619 132648
+512 263695 32961 296667 527400
+1024 1051663 131457 1183131 2103336
+Negative control outside the promise: 4 instead of 1 is missed.
+PASS
