@@ -1,0 +1,14 @@
+front instructions 163 registers {'s': 32, 'k': 4, 'v': 30}
+cut paths {'entry': [('block', 30)], 'block': [('block', 100), ('block', 104), ('finish', 100), ('finish', 104)], 'finish': [('halt', 5), ('halt', 8), ('halt', 11), ('halt', 14), ('halt', 26), ('prefix', 15), ('prefix', 18), ('prefix', 21), ('prefix', 24)]}
+seed=1398035021 native=True sanitize=True
+domain direct_UNSAT direct_SAT prefix_UNSAT prefix_SAT sha256
+ordered 8180 26796 2088 1832 cc089a4ec488e2036479914a2c1b7f991a4911e9f1bfbcd95f88abb08b539257
+groups 1 64 32 32 0eae7e83cf8382192f7baa33f6ea66aac1a20c66ad40b51dbce2c35cbc6509b9
+syntax 447 323 1 311 de000dc3803b05b235b008aa2de397b28c42d24be9c52c00231a5a9b892c87df
+random_valid 489 799 97 115 329d49d9db945e09f9d187faf2ee8cdbc3b9dc0835c81cfcd187bbc03e1b7300
+compact 18 19664 0 0 297331e6b56b91168defeb96ba4b7f78689f741fa68dd9bcbfd429690196abfc
+controls 150 165 20 5 19981eeef3acbf5ea00d6f9e4575f341efa7abf39d1b5207f83121bf341ccf33
+large 4 4 0 0 255619706bc98d932a284208ae0b26ff8aeba6f1dc27d1df03c1d2840de0c46e
+C++ decision and 64 lane diagnostics matched
+all 163 front instructions, 62 residues and nine exits exercised
+PASS

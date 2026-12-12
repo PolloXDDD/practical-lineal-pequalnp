@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'StreamSAT.bit' does not depend on any axioms
+'StreamSAT.balance' does not depend on any axioms
+'StreamSAT.low_bound' does not depend on any axioms
+'StreamSAT.guarded' does not depend on any axioms
+'StreamSAT.difference_unique' does not depend on any axioms
+'StreamSAT.carry_append' does not depend on any axioms
+'StreamSAT.low_append' does not depend on any axioms
+'StreamSAT.endpoint' does not depend on any axioms
+'StreamSAT.token_hit' does not depend on any axioms
+'StreamSAT.clause_hit' does not depend on any axioms
+'StreamSAT.core_hit' does not depend on any axioms
+'StreamSAT.agree' does not depend on any axioms
+'StreamSAT.uniform_model' does not depend on any axioms
+'StreamSAT.accept' does not depend on any axioms
+'StreamSAT.reject' does not depend on any axioms
+'StreamSAT.accept_bits' does not depend on any axioms
+'StreamSAT.reject_bits' does not depend on any axioms
+'StreamSAT.cap' does not depend on any axioms
+PASS  18 public theorems checked, no axiom dependencies

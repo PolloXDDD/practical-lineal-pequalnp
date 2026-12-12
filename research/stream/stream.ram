@@ -1,0 +1,193 @@
+# Valid MODEL.md input. n shared with prefix.ram. All other registers
+# start at zero and are disjoint from those in prefix.ram.
+# The data block overlaps at both ends, leaving lanes 1..62 for new digits.
+copy one 1
+copy width 64
+copy stride 62
+copy low 9223372036854775807
+copy interior 9223372036854775806
+sub last n one
+copy tmp 99
+splat8 vc tmp
+copy tmp 10
+splat8 vlf tmp
+copy tmp 45
+splat8 vm tmp
+copy tmp 48
+splat8 v0 tmp
+copy tmp 49
+splat8 v1 tmp
+copy tmp 50
+splat8 v2 tmp
+copy tmp 51
+splat8 v3 tmp
+copy tmp 52
+splat8 v4 tmp
+copy tmp 53
+splat8 v5 tmp
+copy tmp 170
+putk k1 tmp
+copy tmp 204
+putk k2 tmp
+copy tmp 240
+putk k3 tmp
+
+block:
+sub left n pos
+lt test left width
+bnz test tail
+read64 vdata pos
+masks:
+# Hide the header and comments. At an ASCII byte >= c set the borrow,
+# at LF clear it. The same event can recur at overlap byte 0.
+ge8 k vdata vc
+getk begin k
+eq8 k vdata vlf
+getk end k
+and begin begin low
+and end end low
+sub skip end begin
+sub skip skip hidden
+lt hidden low skip
+
+# Visible starts of decimal tokens. Keep the minus sign as a separate
+# one-byte lookbehind. A visible leading zero always terminates a clause.
+ge8 k vdata v0
+getk digit k
+eq8 k vdata v0
+getk zeros k
+eq8 k vdata vm
+getk minus k
+shl prev digit one
+or bad prev begin
+or bad bad skip
+and marked digit interior
+andn marked bad marked
+and stops marked zeros
+xor lits marked stops
+shl sign minus one
+and neg sign lits
+shr next digit one
+andn single next lits
+
+# vhit starts with all variables false. In lane j flip the signs
+# of names i=1,2,3 according to bit i-1 of j.
+splat64 vhit neg
+copy rest lits
+eq8 k vdata v1
+getk tmp k
+and tmp tmp single
+xor rest rest tmp
+splat64 vt tmp
+mxor vhit k1 vt
+eq8 k vdata v2
+getk tmp k
+and tmp tmp single
+xor rest rest tmp
+splat64 vt tmp
+mxor vhit k2 vt
+eq8 k vdata v3
+getk tmp k
+and tmp tmp single
+xor rest rest tmp
+splat64 vt tmp
+mxor vhit k3 vt
+eq8 k vdata v4
+getk tmp k
+and tmp tmp single
+xor rest rest tmp
+splat64 vfour tmp
+splat64 vrest rest
+
+# rest now marks names other than 1..4. outside excludes name 5 too.
+# The guarded subtraction marks ends of clauses wholly over 1..5.
+eq8 k vdata v5
+getk tmp k
+and tmp tmp single
+xor outside rest tmp
+sub core stops outside
+sub core core other
+lt other low core
+and core core stops
+splat64 vcore core
+splat64 vstop stops
+
+# Test both values of name 4 and both uniform values for all other
+# names outside 1..4. Gray order flips one mask between groups.
+# Each group maintains a carry, a full failure mask and a core failure mask.
+sub64 vd vstop vhit
+sub64 vd vd vc0
+shr63 vc0 vd
+vand vt vd vstop
+vor vf0 vf0 vt
+vand vt vd vcore
+vor vr0 vr0 vt
+vxor vhit vhit vfour
+sub64 vd vstop vhit
+sub64 vd vd vc1
+shr63 vc1 vd
+vand vt vd vstop
+vor vf1 vf1 vt
+vand vt vd vcore
+vor vr1 vr1 vt
+vxor vhit vhit vrest
+sub64 vd vstop vhit
+sub64 vd vd vc2
+shr63 vc2 vd
+vand vt vd vstop
+vor vf2 vf2 vt
+vand vt vd vcore
+vor vr2 vr2 vt
+vxor vhit vhit vfour
+sub64 vd vstop vhit
+sub64 vd vd vc3
+shr63 vc3 vd
+vand vt vd vstop
+vor vf3 vf3 vt
+vand vt vd vcore
+vor vr3 vr3 vt
+add pos pos stride
+lt test pos last
+bnz test block
+
+# A zero full failure mask yields a model. If every core mask is
+# nonzero, no assignment to 1..5 can satisfy the induced subformula.
+finish:
+eq64 k vf0 vz
+getk test k
+bnz test yes
+eq64 k vf1 vz
+getk test k
+bnz test yes
+eq64 k vf2 vz
+getk test k
+bnz test yes
+eq64 k vf3 vz
+getk test k
+bnz test yes
+eq64 k vr0 vz
+getk test k
+bnz test prefix
+eq64 k vr1 vz
+getk test k
+bnz test prefix
+eq64 k vr2 vz
+getk test k
+bnz test prefix
+eq64 k vr3 vz
+getk test k
+bnz test prefix
+out zero
+halt
+yes:
+out one
+halt
+tail:
+shl tmp one left
+sub tmp tmp one
+putk k tmp
+readmask vdata pos k
+jump masks
+
+# Fall through to the first instruction of the unchanged prefix.ram.
+prefix:
