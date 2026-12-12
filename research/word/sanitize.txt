@@ -1,0 +1,10 @@
+seed 676111 slots 255 registers 25
+domain direct-SAT direct-UNSAT search-SAT search-UNSAT digest
+ordered 2013 362 4 2 8752f04e50dde28e8169e7c18272bb3338792b5763c7037c80c60f9e225af0c4
+full-width subsets 255 1 0 0 d24b062dcebfb9f49c8eab3035b7d67860cb18b7a20881ab129e1370e430a6b9
+sparse 7 5 63 25 2feab1ee62e2adf1f69af2f2c8ae381563d8b52354990626d294b122e945f6a9
+delayed 0 0 5 5 3e1066e1f26efab437e6078b4c2cb3189876f71b6a1ff5d6e5aba26d66b04792
+long-trie-prefixes 0 0 1 3 ca061577280a92f7866a020dcebb2b83ce964c744f332bb2e23f808f6936d15e
+total 2275 368 73 35 valid 2751 invalid 12
+instruction coverage 255 of 255
+PASS
