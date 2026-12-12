@@ -1,0 +1,19 @@
+d=3 prefixes_swapped_in_pairs=1 baseline_models=0 switched_models=2
+d=4 prefixes_swapped_in_pairs=4 baseline_models=0 switched_models=2
+d=5 prefixes_swapped_in_pairs=15 baseline_models=0 switched_models=2
+d=6 prefixes_swapped_in_pairs=56 baseline_models=0 switched_models=2
+d=7 prefixes_swapped_in_pairs=210 baseline_models=0 switched_models=2
+d clauses bytes lower_bound_on_pair_queries 2n+10
+3 8 86 6 182
+4 16 203 36 416
+5 32 475 170 960
+6 64 1099 710 2208
+7 128 2508 2842 5026
+8 256 5644 11116 11298
+9 512 17165 43122 34340
+10 1024 37902 166686 75814
+11 2048 82958 644138 165926
+12 4096 180238 2491126 360486
+13 8192 389134 9647794 778278
+14 16384 835599 37422346 1671208
+15 32768 1785871 145383474 3571752

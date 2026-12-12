@@ -1,0 +1,8 @@
+r=2 k=2 m=3 bytes=26 core=2,1 profiles=4 assignments_per_side=4 models=1,0
+r=3 k=4 m=8 bytes=76 core=1,2 profiles=37 assignments_per_side=16 models=1,0
+r=4 k=8 m=25 bytes=267 core=2,1 profiles=2626 assignments_per_side=256 models=1,0
+r=5 k=16 m=90 bytes=1971 core=1,2 profiles=2676766 assignments_per_side=65536 models=1,0
+r=6 k=32 m=347 bytes=10710 core=2,1 level_maps=checked
+r=7 k=64 m=1372 bytes=67161 core=1,2 level_maps=checked
+r=8 k=128 m=5469 bytes=578166 core=2,1 level_maps=checked
+r=9 k=256 m=21854 bytes=4305785 core=1,2 level_maps=checked
