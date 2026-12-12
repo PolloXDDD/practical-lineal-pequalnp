@@ -1,7 +1,12 @@
-# Lean 4 verification of the reference search
+# Lean 4 verification
 
 Use the pinned Lean 4 toolchain in this directory. The proofs import only the
-standard `Init` environment and local files. No external solver is involved.
+standard `Init` environment and local files. From the repository root, run
+`python3 formal/check.py` to rebuild into a temporary directory and audit
+each public theorem. This checks the reference search and a **negative**
+result about the byte machine. Neither gives a polynomial-time SAT algorithm.
+
+For a manual build of the search modules only, run
 
 ```sh
 cd formal
@@ -9,6 +14,7 @@ export LEAN_PATH=.
 lean -o Search.olean Search.lean
 lean -o Counts.olean Counts.lean
 lean -o Family.olean Family.lean
+lean -o Last.olean Last.lean
 ```
 
 In PowerShell replace `export LEAN_PATH=.` with `$env:LEAN_PATH='.'`.
@@ -65,3 +71,86 @@ scan remains undecided on all prefixes shorter than k. In particular,
 ascending order, and contradictory units on the final variable.
 `hard_range`, `hard_unsat` and `hard_full` prove validity, unsatisfiability,
 N + 1 = 2^(k+1) and F + 1 = 2^k. This concerns the fixed search rule only.
+
+## Last.lean
+
+The same number of nodes and flips is attained on satisfiable formulas
+with a unique assignment on the used variables. The leading positive clause
+introduces variables in order. Implications from the last variable to each
+earlier variable and a final unit forcing the last variable make the all-true
+assignment the first successful leaf in the traversal, reached last.
+`lastSat_full` combines the decision and counts.
+
+## The byte machine
+
+The [problem definition](../MODEL.md) counts every ASCII input byte, requires
+an address in a register for each input load, and charges branches. Use the
+following order after Search.lean for the other proof.
+
+```sh
+for module in Byte Ram Digits Sensitive Length Budget
+do
+    lean -o "$module.olean" "$module.lean" || exit 1
+done
+```
+
+* [Byte.lean](Byte.lean) defines zero-based reads and a same-length, one-byte
+  change reversing a decision.
+* [Ram.lean](Ram.lean) permits a deterministic internal state of arbitrary
+  complexity. The state starts as a function of length. It has no access to
+  the input except by individual reads. Each read requires its address to
+  be in the current register list and can introduce only the byte just read.
+  A local instruction may introduce one arbitrary new value. A jump may
+  change the program counter but cannot introduce a new value. The program
+  counter lies in 0 through P and advances by one on each non-jump instruction.
+  Stopping with an answer is free. This is a relaxation used **only for
+  a lower bound**. The resource restrictions on ordinary arithmetic and
+  memory in the target machine can only reduce its power. An instruction
+  in the target with no new register value can be represented by a local
+  instruction with a dummy value, or a jump if it is control flow.
+* [Digits.lean](Digits.lean) defines a literal byte encoding of a two-clause
+  fragment with nonzero decimal digits. The digit lists are most significant
+  first. `permitted` checks the numeric range. A CNF uses the actual numeric
+  identifiers and general semantics in Search.lean.
+* [Sensitive.lean](Sensitive.lean) constructs distinct sensitive positions.
+  For example, at d = 3 the file, including a final LF, is
+
+  ```text
+  p cnf 999 2
+  111 111 111 0
+  -111 0
+  ```
+
+  The positive clause forces the same variable that the negative unit forbids.
+  Changing any one of its nine digits from 1 to 2 makes the clauses jointly
+  satisfiable. In general there are d copies of a d-digit identifier.
+* [Length.lean](Length.lean) proves the exact length n = d² + 3d + 15 and
+  bounds every byte, including the header, spaces and newlines.
+* [Budget.lean](Budget.lean) combines the counts. `DigitSAT.impossible`
+  states directly that no machine in this model meets the decision and
+  time requirements on **all encodings in the fragment**. It quantifies
+  over every fixed register bound R and program bound P. In particular
+  a solver required to handle every valid DIMACS file would have to handle
+  this fragment. The proof neither assumes nor verifies a full parser.
+
+To see the contradiction, write Q for reads plus local instructions and J
+for jumps on the unchanged input. Deterministic replay requires every one
+of the d² positions to be read. At most R initial values and 256 possible
+bytes can supply their addresses without a local instruction. Thus
+
+```text
+2d² ≤ Q + R + 256
+Q ≤ (J + 1)P
+Q(P + 1) ≤ (Q + J + 1)P
+```
+
+If Q + J ≤ 2n + 10 then
+`2d²(P + 1) ≤ (2n + 11)P + (R + 256)(P + 1)`. Substitution contradicts
+this inequality for any d greater than `47P + (R + 256)(P + 1)`.
+The factor 47 is a convenient sufficient bound, not an optimum. The +1 in
+the Lean fuel allows a final stop after exactly the stated operation budget.
+
+This proof depends on single-byte loads, separate register address generation
+and explicit control transfer. A packed load, automatic address increment
+or an uncharged program-counter wrap changes a premise. It gives no
+obstruction to polynomial time or even to linear time with a larger constant.

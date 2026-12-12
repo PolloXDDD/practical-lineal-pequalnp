@@ -1,17 +1,28 @@
 # General SAT research
 
-**Open. No proof of P = NP or of the requested linear bound.**
-The goal is an exact deterministic solver with worst-case cost at most
-`2n + 10`, including decoding, and linear space. See [AGENTS.md](AGENTS.md)
-for the research protocol. This repository records partial results and
-falsifiable approaches. No paper is scheduled before all gates pass.
+**P versus NP remains open.** No polynomial-time SAT solver has been found
+here. The requested cap of **2n + 10 instructions is impossible in the
+repository's fixed scalar byte model**, even with unlimited working storage.
+The conclusion depends on the input and instruction conventions. It does
+not exclude a larger linear constant or a different input interface.
 
-- [Resume checkpoint and reproduction](checkpoints/2026-12-12-resume.md)
-- [Research register](research/INDEX.md)
-- [Lean 4 proofs for the exponential reference search](formal/README.md)
-- [Starting checkpoint](checkpoints/2026-12-11-start.md)
-- [Problem, encoding and cost model](MODEL.md)
+[The Lean theorem](formal/Budget.lean) uses two clauses. If the same
+long decimal variable name occurs throughout a positive clause, a negative
+unit on that name makes the file UNSAT. Changing one digit in any occurrence
+in the positive clause makes it SAT. Almost every byte can matter. Counting
+reads, register addresses and loop control proves the obstruction.
+[Read the argument and its limits](formal/README.md#the-byte-machine).
 
-The [Clay Mathematics Institute](https://www.claymath.org/millennium/p-vs-np/)
-lists P versus NP as open. [Cook's problem statement](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
-explains why a polynomial deterministic algorithm for SAT would suffice.
+## Reproduce and continue
+
+* [Research objectives and continuity protocol](AGENTS.md)
+* [Input, machine and operation costs](MODEL.md)
+* [Research register](research/INDEX.md)
+* [Lean 4 verification](formal/README.md) of the instruction bound and an
+  exact reference search with an exponential worst case for both outcomes
+* [Resume checkpoint](checkpoints/2026-12-12-resume.md) and
+  [initial checkpoint](checkpoints/2026-12-11-start.md)
+
+With Python 3 and Lean 4.36.0 on the path, run `python3 formal/check.py`
+from the root. No paper or paper PDF will be produced before all discovery,
+implementation, proof and verification requirements are satisfied.
