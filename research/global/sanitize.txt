@@ -1,0 +1,8 @@
+seed=20261212, quick=True, sanitize=True
+all quadratics through d=4: 2198, random affine products: 450
+wide 17 {'conflict': 1, 'direct': 1, 'gauss': 15, 'sat': 16, 'unsat': 1} f3e8691ff522e38284d455f79bf8d63d3662246738d9798e4a0fc01ec0ada7c5
+mixed 200 {'conflict': 41, 'direct': 51, 'gauss': 108, 'sat': 132, 'unsat': 68} 13506d6ebb1176810988ba532e755fc2846a475d8a3cc9fa5a63e1d2caaafbe0
+ladder 12 {'gauss': 12, 'sat': 6, 'unsat': 6} c45c906f657dfb7a84405a45bcb2c37fdc68706b0a41dbef66ad3b551765e797
+deletions vars=316 clauses=1192 all 4096 inputs x faults models min=256 max=1024 total=374784 nonempty guard slices=8608 clause groups={'final': 2, 'input': 928, 'product': 84, 'row': 30, 'sum': 112, 'syndrome': 36}
+damaged 46 {'gauss': 46, 'sat': 45, 'unsat': 1} 8460fa5516402d8e149fad263ba5ed59eedd224901c02fc58efd9a7a36a69b5b
+passed

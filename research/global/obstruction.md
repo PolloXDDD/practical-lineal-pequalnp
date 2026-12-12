@@ -317,11 +317,11 @@ Sum over the cover and use $\sum I_i\ge2^{m-3}$ to obtain the theorem.
   and directly computing a scalar without representing the solution set
   are outside the theorem. Small rank alone would not prove a fast
   construction or control coefficient sizes.
-* A constructive next step is to retain and compare shared nonlinear
-  gates across the two copies before trying any global factorization.
-  On this family, equivalence of the two sets of AND inputs followed by
-  the parity checks already proves conflict. The unresolved problem is
-  how to recognize or replace that comparison on arbitrary CNFs.
+* [The accompanying counter](README.md) takes a different route.
+  It computes a scalar by signed quadratic sums and solves this whole
+  family, even after bounded clause deletions and signed permutations,
+  in polynomial time. An explicit exponential example for the counter
+  has no residual clauses. The two results concern different algorithms.
 
 ## Background
 
