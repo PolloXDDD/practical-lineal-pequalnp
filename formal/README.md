@@ -154,3 +154,22 @@ This proof depends on single-byte loads, separate register address generation
 and explicit control transfer. A packed load, automatic address increment
 or an uncharged program-counter wrap changes a premise. It gives no
 obstruction to polynomial time or even to linear time with a larger constant.
+
+## Slope.lean
+
+[The stronger slope bound](Slope.lean) uses `Ram.SolvesIn` with any
+worst-case time budget B(n). Add `lean -o Slope.olean Slope.lean` after
+Budget.lean in a manual build. For P positive and integers c, q > 0
+with c/q < 2(P+1)/P, `DigitSAT.slope` implies
+
+```text
+q B(n) > c n + b
+n = d² + 3d + 15
+d > (18c + b + q)P + q(R + 256)(P + 1)
+```
+
+Thus every constant offset fails for slope 2, even if the guarantee need
+only hold for all sufficiently large n. `arbitrarilyLarge` and `beatsDouble`
+give these statements with integer inequalities. The program length P is
+fixed for a particular solver but can vary between solvers. The improvement
+over slope 2 is not a fixed universal gap independent of P.

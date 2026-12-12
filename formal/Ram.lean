@@ -61,10 +61,14 @@ def execute (m : Machine R P) (x : List Nat) : Nat → m.State → Option Trace
     | .jump next _ => (execute m x f next).map Trace.jump
     | .stop b => some ⟨[], [], 0, b⟩
 
-/-- The required guarantee for an arbitrary decision language with a promise. -/
-def Solves (m : Machine R P) (valid sat : List Nat → Prop) : Prop :=
-  ∀ x, valid x → ∃ t, execute m x (2*x.length+10+1) (m.boot x.length) = some t ∧
+/-- A uniform worst-case bound on an arbitrary decision language with a promise. -/
+def SolvesIn (m : Machine R P) (valid sat : List Nat → Prop) (budget : Nat → Nat) : Prop :=
+  ∀ x, valid x → ∃ t, execute m x (budget x.length + 1) (m.boot x.length) = some t ∧
     (t.answer = true ↔ sat x)
+
+/-- The particular cap under investigation. -/
+def Solves (m : Machine R P) (valid sat : List Nat → Prop) : Prop :=
+  SolvesIn m valid sat (fun n => 2*n+10)
 
 private theorem unmap {z : Option Trace} {t : Trace} {f : Trace → Trace}
     (h : z.map f = some t) : ∃ u, z = some u ∧ t = f u := by
@@ -127,9 +131,9 @@ private theorem mem_cases (i : Nat) (l : List Nat) : i ∈ l ∨ i ∉ l := by
       · exact .inr (fun ha => (cons_cases ha).elim ne h)
 
 /-- In any correct bounded execution, each sensitive position occurs. -/
-theorem sensitive (m : Machine R P) {valid sat : List Nat → Prop}
-    (ok : Solves m valid sat) {x : List Nat} {t : Trace}
-    (run : execute m x (2*x.length+10+1) (m.boot x.length) = some t)
+theorem sensitiveIn (m : Machine R P) {valid sat : List Nat → Prop}
+    {budget : Nat → Nat} (ok : SolvesIn m valid sat budget) {x : List Nat} {t : Trace}
+    (run : execute m x (budget x.length + 1) (m.boot x.length) = some t)
     (correct : t.answer = true ↔ sat x) {i : Nat} (flip : Flip valid sat x i) :
     i ∈ t.queries := by
   rcases mem_cases i t.queries with found | missing
@@ -144,6 +148,13 @@ theorem sensitive (m : Machine R P) {valid sat : List Nat → Prop}
     have bad : sat x ↔ ¬ sat x := correct.symm.trans (cu.trans different)
     have no : ¬ sat x := fun h => bad.mp h h
     exact (no (bad.mpr no)).elim
+
+theorem sensitive (m : Machine R P) {valid sat : List Nat → Prop}
+    (ok : Solves m valid sat) {x : List Nat} {t : Trace}
+    (run : execute m x (2*x.length+10+1) (m.boot x.length) = some t)
+    (correct : t.answer = true ↔ sat x) {i : Nat} (flip : Flip valid sat x i) :
+    i ∈ t.queries := by
+  exact sensitiveIn m ok run correct flip
 
 /-- Global bounds extracted from individual instructions. The second inequality
 counts straight-line work between control transfers, including the opening and
@@ -316,19 +327,27 @@ theorem control {m : Machine R P} {fuel : Nat} {s : m.State} {t : Trace}
 /-- A necessary inequality on every collection of distinct sensitive addresses.
 It applies to decision languages on bytes, without assumptions on the source
 of their sensitivity or on the complexity of any individual local operation. -/
+theorem obstructionIn {R P : Nat} (m : Machine R P) {valid sat : List Nat → Prop}
+    {budget : Nat → Nat} (ok : SolvesIn m valid sat budget) (x : List Nat) (hx : valid x)
+    (small : ∀ i, byteAt x i < 256) (S : List Nat) (nd : S.Nodup)
+    (sens : ∀ i ∈ S, Flip valid sat x i) :
+    2*S.length*(P+1) ≤ (budget x.length + 1)*P + (R+256)*(P+1) := by
+  obtain ⟨t,run,correct⟩ := ok x hx
+  have a := account m x small _ _ t run
+  have charges := two_charges m a nd (fun i hi => sensitiveIn m ok run correct (sens i hi))
+  have h := Nat.mul_le_mul_right (P+1) charges
+  rw [distribute] at h
+  have time : t.cost+1 ≤ budget x.length + 1 := a.cost
+  exact Nat.le_trans h
+    (Nat.add_le_add_right (Nat.le_trans (control a) (Nat.mul_le_mul_right P time)) _)
+
+/-- Specialization to the requested time bound. -/
 theorem obstruction {R P : Nat} (m : Machine R P) {valid sat : List Nat → Prop}
     (ok : Solves m valid sat) (x : List Nat) (hx : valid x)
     (small : ∀ i, byteAt x i < 256) (S : List Nat) (nd : S.Nodup)
     (sens : ∀ i ∈ S, Flip valid sat x i) :
     2*S.length*(P+1) ≤ ((2*x.length+10)+1)*P + (R+256)*(P+1) := by
-  obtain ⟨t,run,correct⟩ := ok x hx
-  have a := account m x small _ _ t run
-  have charges := two_charges m a nd (fun i hi => sensitive m ok run correct (sens i hi))
-  have h := Nat.mul_le_mul_right (P+1) charges
-  rw [distribute] at h
-  have time : t.cost+1 ≤ (2*x.length+10)+1 := a.cost
-  exact Nat.le_trans h
-    (Nat.add_le_add_right (Nat.le_trans (control a) (Nat.mul_le_mul_right P time)) _)
+  exact obstructionIn m ok x hx small S nd sens
 
 end Ram
 
@@ -337,4 +356,5 @@ end Ram
 #print axioms Ram.account
 #print axioms Ram.two_charges
 #print axioms Ram.control
+#print axioms Ram.obstructionIn
 #print axioms Ram.obstruction
