@@ -1,0 +1,13 @@
+seed 128031
+signed lift 11440 sharp raw ambiguity 0/32
+domain projected-SAT projected-UNSAT fallback-SAT fallback-UNSAT verified-states digest
+ordered 2017 364 0 0 23453 53267dc6448a6be8f6a9128f33a67bc2076e253364025a45aac75487c0e2a234
+sparse 16 9 12 3 0 d6c5ffc2fa21a54631e7f1cd60937032b50044b4ea5f323ffc223e48f2420dde
+random 53 68 2 27 15567 a6524b222988362011af8d30a58c757c70066f641d0dea3b12e1c073af8c8bac
+polarity 130 2080 0 0 6630 fa368e01fc607451060eb8315e84e61536d45215a2e44da9b2566880baa54823
+small-grid 1 1 0 0 1022 c30315b4f9830527945bedfc4f3d1164133ac93034c9f7476e12f024e7742c3b
+small-clique 1 1 0 0 254 898ea0239eb31ef06d160c12a26be1b322697ac2090ab5ceec4d63447fe4e8c8
+caps 1 0 3 0 255 6c28837443915627411814135dfc6f8825837102b33045981a371da86705bd56
+reasons [('distinct', 1), ('input-width', 16), ('precision', 12), ('projected', 4742), ('rank', 18)]
+total 4789 projected 4742 invalid 12 audited 47181
+PASS

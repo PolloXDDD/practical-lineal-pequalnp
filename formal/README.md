@@ -289,3 +289,14 @@ The six-name classes include the earlier direct cases. The count covers
 all occurrences and delimiters, the exact number of long-name words and
 control through either halt or the transfer to general search. Relating the
 path definitions to an operational semantics on raw bytes remains open.
+
+## WalshLoss.lean
+
+[WalshLoss](WalshLoss.lean) relates zero penalty to the SAT semantics,
+bounds the change in clause loss in each direction under a bit flip,
+and passes these bounds to conditional minima sharing an arbitrary
+outside context. The optimizers may differ. Theorems `conditionalLift`
+and `lift128` prove the unique recovery of the shifted difference from
+a modular residue, including the 31-occurrence case. This is one step of
+[the spectral algorithm](../research/walsh/solver.py). The construction
+and transformation of the sparse spectrum still have written proofs.

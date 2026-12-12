@@ -137,7 +137,7 @@ static bool solve(std::string_view input, Pass pass) {
     return continuation(input);
 }
 
-static int cli(int argc, char** argv, Pass pass) try {
+inline int cli(int argc, char** argv, Pass pass) try {
     if (argc == 1) {
         const std::string data(std::istreambuf_iterator<char>(std::cin), {});
         if (std::cin.bad()) throw std::runtime_error("input error");
