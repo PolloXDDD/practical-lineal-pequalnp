@@ -1,0 +1,32 @@
+# Can several signed variables share one value?
+
+**Candidate, 2026-12-12.** Try to replace all values on a nonempty block
+by a chosen bit pattern or its complement, leaving outside values unchanged.
+The two uniform settings share one representative in the reduced formula.
+They need not preserve every model. If both changes spoil an existing
+model, each must spoil a clause that held before. Every external literal
+of those two clauses was false. Each clause also had a true internal
+literal before the change. These requirements define a partial assignment
+for another branch. Discard incompatible pairs and subsumed branches.
+
+## Hypotheses to test
+
+* B1. Two uniform settings always suffice. This already fails for
+  `(x ∨ y) ∧ (¬x ∨ ¬y)` and the all-false pattern. Preserve this case as
+  a negative control and prove the corrected two-clause condition.
+* B2. An attractive block can always be found. Try wide and short clauses,
+  random instances, implication gadgets and minimally inconsistent cores.
+  Prove or refute any bound on the number of fallback splits. A scoring
+  rule only chooses a sound operation and cannot itself give correctness.
+* B3. Avoid storing a full residual formula at each level. Rebuild a flat
+  substitution by reversing the current list of assignments and mergers,
+  retaining only an index at each branching level. Check the worst-case
+  storage and recomputation costs.
+* B4. Try stronger conditional identifications after evaluating exceptions.
+  Investigate which proofs about unsuccessful identifications can be
+  reused across branches without a superlinear cache.
+
+This investigation uses the shared parser and the [fixed costs](../../MODEL.md).
+The target bound is already excluded on the scalar machine. The algorithmic
+question is whether the dimension reduction can be made strong enough to
+give an unconditional polynomial time bound. No priority claim is made.
