@@ -244,3 +244,25 @@ Hence by `Compact.impossibleAt`, the budget 2n+10 fails whenever
 length n ≥ 4188. The claim concerns worst cases at each length. It is
 independent of the number of available registers. As before, the input
 interface is crucial. Build manually with `lean Compact.lean` after Scalar.
+
+## General signed block search
+
+[Blocks.lean](Blocks.lean) proves the following exact reduction. Pick a
+block of variables, a member r, and a pattern on the block. Identify the
+block with r so that it takes the pattern or its complement. If neither
+choice works with the outside part of an existing model, the two changes
+must each spoil a clause. Every outside literal of a spoiled clause was
+false in that model, and at least one inside literal was true. The paired
+exceptions pin those outside literals and two inside witnesses.
+
+[BlockSearch.lean](BlockSearch.lean) constructs the exception lists,
+drops inconsistent pin sets, and proves coverage. `weaker` allows a
+certificate to replace a branch by a weaker condition. `Blocks.correct`
+and `Blocks.unsat` prove the two decisions for **every finite CNF**,
+every deterministic plan and every finite number of substitution rounds.
+The reference search handles residual inputs at the cutoff, with a proved
+variable bound. The general proof gives no polynomial time guarantee.
+This version can materialize large lists of exceptions.
+
+For a manual build after Search, run `lean -o Blocks.olean Blocks.lean`
+and then `lean BlockSearch.lean`.
