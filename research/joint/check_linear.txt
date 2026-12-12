@@ -1,0 +1,5 @@
+rank matrices 839 including forced restarts 823
+dimension 2 subspaces 5 families 2 tight 2 loose 0 maximum gap 0 also streamed 2
+dimension 3 subspaces 16 families 128 tight 36 loose 92 maximum gap 1 also streamed 128
+dimension 4 subspaces 67 families 7176 tight 6028 loose 1148 maximum gap 1 also streamed 23
+dimension 5 subspaces 374 families 250 tight 52 loose 198 maximum gap 2 also streamed 7

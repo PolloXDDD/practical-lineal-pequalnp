@@ -1,0 +1,28 @@
+seed 271828
+lexical sat=76 unsat=14 invalid=5051 sparse=1 959a4dd09b0420d1e49108dbe7c941a1ff47fefa9dbf01631a203d6b26ef414b
+ordered_k2_m3 sat=7157 unsat=2567 invalid=0 sparse=973 de9c409b514dc08ad8ec884d2bbffcf0b6379d17d415f669e27de8a8f2056426
+binary_k3_subsets sat=2397 unsat=1699 invalid=0 sparse=205 fd716f6ea4d8bb526bb2864eb8d69b71be6cd7edb0bb67e15b493d879f44d355
+ternary_k3_subsets sat=255 unsat=1 invalid=0 sparse=16 da88ccbe9b374ccb65941b66e956cef725af6f30d49d5bc39d0c8d275e131a1e
+signed_blocks sat=2154 unsat=1734 invalid=0 sparse=432 92e0160f258e51c65180af89aa96621057a6107bb6e541570a16219e574ec866
+random sat=709 unsat=291 invalid=0 sparse=10 695ca3ab5db9353ddb08062496e0d83438e0b2df87237130d40da34a00239c1a
+flow mutations 2575 recognized 3
+small flow cases, with and without recognition 117
+large flow 11819099 ea29534ee69f5281865773eb602f19e0c8cfb3eab772b0a6b604e58e8038c3c9 SAT 1 0 0 0 0 0 0 0 0
+large flow 11819099 fa4f665f2966f15b3433db425d742e3cd1b41e6bf7917669281e2290e2fb9bde UNSAT 1 0 0 0 0 0 0 0 0
+cycle r 11 bytes 206 budget 422 UNSAT 0 24 0 0 11 1 1 11 2048
+cycle r 11 bytes 200 budget 410 SAT 0 23 0 0 11 1 1 11 2048
+ternary r 11 bytes 568 budget 1146 UNSAT 0 96 0 48 11 1 1 11 2048
+ternary r 11 bytes 549 budget 1108 SAT 0 92 0 46 11 1 1 11 2048
+triangles r 5 bytes 114 SAT 0 15 0 0 5 3689 2461 10 1
+twins r 64 bytes 12271 UNSAT 0 128 0 64 0 0 0 0 0
+twins r 64 bytes 12272 SAT 0 128 0 63 64 1 1 64 1
+structured minimum 51
+cycle r 7 bytes 134 budget 278 UNSAT 0 16 0 0 7 0 0 14 16384
+cycle r 7 bytes 128 budget 266 SAT 0 15 0 0 7 0 0 14 10923
+ternary r 7 bytes 368 budget 746 UNSAT 0 64 0 32 7 0 0 14 16384
+ternary r 7 bytes 349 budget 708 SAT 0 60 0 30 7 0 0 14 10923
+triangles r 5 bytes 114 SAT 0 15 0 0 5 0 0 10 1
+twins r 64 bytes 12271 UNSAT 0 128 0 64 0 0 0 0 0
+twins r 64 bytes 12272 SAT 0 128 0 63 64 0 0 128 1
+structured packed 35
+C++ decisions and counters matched
