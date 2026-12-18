@@ -6,6 +6,7 @@ All operation counts use [MODEL.md](../MODEL.md) unless stated otherwise.
 | Question | Strongest evidence | Boundary |
 |---|---|---|
 | Can missing choices be recognized without building the product? | [Direct 2n+10 program](productbudget/README.md), [Lean CNF proof](productlean/README.md) | Full coverage uses ordered groups and exclusion tuples. |
+| Can sparse exclusions leave an exact cyclic Boolean core? | [Sparse block reduction](sparse-exclusions/README.md), [private-block projection and 2-SAT residual](sparse-exclusions/LEAF-CORE.md) | Normalized tables only; raw DIMACS recognition and the instruction budget remain open. |
 | How much polynomial degree is needed for disjoint choices? | [Exact threshold and resolution proof](quartic/README.md) | A specific encoding with strict multiplication premises. [Source review](leads.md). |
 | Can nonlinear terms cancel across distant clauses? | [Charged ring](nonlinear/README.md) and [graph projection](nonlinear/projection.md) | Ring bound assumes the compact range. Graph projection has a separate analysis. |
 | Can extensions be found together with a proof? | [Mixed grammar](grammar/README.md) and [parity compiler](grammar/ER.md) | Linear on the stated families. General guard enumeration grows exponentially. |
