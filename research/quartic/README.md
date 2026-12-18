@@ -12,6 +12,11 @@ below is exactly **seven**. A tree-like resolution proof uses 340 resolution
 steps. With just one forbidden tuple missing, the assignment supported
 on that tuple satisfies the whole formula.
 
+On [the ordered binary encoding](../productbudget/README.md) the full
+example takes 6,636 instructions against 10,410 available. Every single
+negative deletion takes 9,832 against 10,370. A short input can certify
+an omission by length after the tuples have been checked.
+
 The degree theorem has a written proof and an executable check.
 [Lean proofs](../productlean/README.md) cover the ordinary CNF decision,
 the subcube obstruction and a support invariant with explicit hypotheses.

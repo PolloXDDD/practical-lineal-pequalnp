@@ -1,0 +1,7 @@
+'ProductBudget.positivePart' does not depend on any axioms
+'ProductBudget.negativePart' does not depend on any axioms
+'ProductBudget.shortBound' does not depend on any axioms
+'ProductBudget.smallBound' does not depend on any axioms
+'ProductBudget.carryBound' does not depend on any axioms
+'ProductBudget.minusThenAdd' does not depend on any axioms
+'ProductBudget.wideBound' does not depend on any axioms

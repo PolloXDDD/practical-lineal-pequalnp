@@ -16,6 +16,7 @@ another.
 
 | Research direction | What is established | What remains |
 |---|---|---|
+| [Disjoint choices](research/productbudget/README.md) | **2n+10** for every ordered subset of exclusions on any number of four-choice groups. [Lean checks the CNF criterion](research/productlean/README.md). | Group arbitrary scopes and handle unsorted full covers. |
 | [Paired parity](research/paired/README.md) | **2n+8−23g** on g ordered links with arbitrarily long parameters. This includes grids of unbounded treewidth. | Recognize more orders and shared functions within the same budget. |
 | [Moving window](research/connect/README.md) | **2n+10** on all inputs using names 1–6 and a connected class with arbitrarily many names under an explicit shift budget. | Control arbitrary returns to forgotten variables. |
 | [Nonlinear shared labels](research/nonlinear/README.md) | **2n+10** on ordered rings of nonlinear gates in the stated compact range. | Charge a wider graph decomposition and extend the identifier range. |

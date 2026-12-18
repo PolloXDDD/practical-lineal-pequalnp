@@ -1,0 +1,10 @@
+slots 824 registers 46
+domain direct-SAT direct-UNSAT search-SAT search-UNSAT sha256-prefix
+ordered 2 0 26183 4757 8418c83ce675fbce
+sparse 28 0 330 142 db042299c2dcf376
+mutations 45 8 321 172 258db9552b675a22
+all-g1 15 1 0 0 962e9f688bac7aef
+all-g2 65535 1 0 0 0903ecdec930bcab
+g1-sequences 85 5 1016 259 de92256238f1ead6
+assignment oracle 98905 constructive oracle 277 invalid 12
+ordinal fixtures 66
