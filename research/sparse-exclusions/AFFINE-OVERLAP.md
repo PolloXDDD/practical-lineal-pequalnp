@@ -59,3 +59,5 @@ python3 research/sparse-exclusions/check_affine_overlap.py
 The seeded test checks exact equivalence on all 262,144 assignments
 of 4,096 generated systems, including inconsistent signed edges,
 units, repeated supports, and rows outside the signature width cap.
+
+The no-overlap circulant control is now handled by [cycle recovery and fixed-state solving](AFFINE-CYCLE.md), a separate certified recognizer.

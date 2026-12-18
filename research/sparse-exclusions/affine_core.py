@@ -8,6 +8,7 @@ from itertools import product
 from random import Random
 
 from affine_components import project_low_degree
+from affine_cycle import recover, seed
 
 
 def mask(row):
@@ -75,6 +76,10 @@ def solve_affine(factors, meter=None, *, project=False):
         if batch and batch[-1] is None:
             batch.pop()
             partial = True
+        cyclic = recover(batch, meter)
+        if cyclic is not None:
+            solution = seed(cyclic[1], meter)
+            return False if solution is None else (None if partial else True)
         equations = project_low_degree(batch, meter)
     pivots = {}
     for equation in equations:
