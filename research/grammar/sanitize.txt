@@ -1,0 +1,8 @@
+seed 787 quick True sanitize True
+domain SAT UNSAT unguarded guard-search max-stack digest
+ordered 405 58 463 0 2 51ffa57e21810f1d3f0abb5b87551a39e4c29b0ca94d32099db110c942ab4de4
+full-width 255 1 83 173 4 169b3799807248db9f04b78e0b156cb3429d87cf48594c299850c976cce83376
+random 152 148 217 83 6 a46918ea4eb3a93acbef4ae350c5a8597ec12004a940637a2c4336bc1b0a9269
+controls 13 14 19 8 7 88b6f9c02165e580a7d8d977ff85e5d8662426c1c9013eb3ef82b8611978673e
+total 825 221 782 264 inputs 1046 bad proofs rejected 6
+PASS
