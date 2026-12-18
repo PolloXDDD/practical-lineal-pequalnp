@@ -1,5 +1,7 @@
 # Discovering the Boolean residual in raw DIMACS
 
+Historical first-round results below. The [affine follow-up](AFFINE-CORE.md) now decides the stalled parity controls.
+
 This prototype parses the repository's [ASCII DIMACS profile](../../MODEL.md)
 and discovers tables with singleton Boolean blocks. It does not require hidden
 block labels or preordered variables, clauses or tuples. For each non-tautological

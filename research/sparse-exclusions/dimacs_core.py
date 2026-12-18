@@ -11,6 +11,7 @@ from random import Random
 import argparse
 
 from check import solve
+from affine_core import solve_affine
 from leaf_core import leaf_core, lifted_cycle, profile, two_sat_core
 
 
@@ -62,6 +63,9 @@ def decide(raw):
     width, factors = normalize(raw)
     residual, _ = leaf_core(width, factors)
     answer = two_sat_core(width, residual)
+    if answer is not None:
+        return answer
+    answer = solve_affine(residual)
     return solve(width, residual, fibers=True) if answer is None else answer
 
 
@@ -162,8 +166,9 @@ def check():
             width, normalized = normalize(raw)
             core, _ = leaf_core(width, normalized)
             assert profile(core) == profile(normalized)
-            assert decide(raw) is None
-            print(f"parity {n}, opposite {opposite}: {profile(core)} stays UNKNOWN")
+            assert two_sat_core(width, core) is None
+            assert decide(raw) == (not opposite)
+            print(f"parity {n}, opposite {opposite}: {profile(core)}; affine decides {not opposite}")
 
 
 if __name__ == "__main__":

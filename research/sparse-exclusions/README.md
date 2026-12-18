@@ -31,3 +31,7 @@ on repeated projection.
 
 [Raw DIMACS controls](RAW-DIMACS.md) now recover the lifted cyclic test
 without supplied blocks and show an irreducible pair of parity-ring families.
+
+[Affine residuals](AFFINE-CORE.md) now handle the parity rings. The density
+gate prevents uncharged expansion of sparse negative tables; the global
+elimination cost remains separate.
