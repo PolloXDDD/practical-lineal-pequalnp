@@ -300,3 +300,11 @@ and `lift128` prove the unique recovery of the shifted difference from
 a modular residue, including the 31-occurrence case. This is one step of
 [the spectral algorithm](../research/walsh/solver.py). The construction
 and transformation of the sparse spectrum still have written proofs.
+
+## SignedProjection.lean and PairRepair.lean
+
+[SignedProjection](SignedProjection.lean) proves the simultaneous
+renaming rule, including a bound by the original number of occurrences
+on how many exceptions it emits. [PairRepair](PairRepair.lean) gives
+an exact test for a simultaneous flip on a set of up to two names.
+[The research note](../research/blocks/PLAN.md) records scope and gaps.

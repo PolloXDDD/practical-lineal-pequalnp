@@ -30,3 +30,21 @@ This investigation uses the shared parser and the [fixed costs](../../MODEL.md).
 The target bound is already excluded on the scalar machine. The algorithmic
 question is whether the dimension reduction can be made strong enough to
 give an unconditional polynomial time bound. No priority claim is made.
+
+## Results
+
+[SignedProjection](../../formal/SignedProjection.lean) proves that a
+simultaneous signed renaming can be tried together with at most one
+exception per changed occurrence. An original model whose image fails
+must satisfy a changed occurrence of some lost clause while falsifying
+the images of every literal there. These conditions supply the exception
+pins. The branch count is linear in occurrences, with no bound yet on
+the total cost of recursive use.
+
+[PairRepair](../../formal/PairRepair.lean) proves the exact clause test
+for flipping two selected names at once relative to a given assignment.
+A clause with no hits needs a selected name. A sole supporting name that
+is flipped requires the other name to occur. A clause supported only by
+the two selected names fails if both are flipped. Remove tautologies
+first. Repeated occurrences of one sign are allowed. Equal chosen names
+flip once under the stated set-based definition.
