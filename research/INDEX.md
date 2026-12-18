@@ -5,6 +5,13 @@ All operation counts use [MODEL.md](../MODEL.md) unless stated otherwise.
 
 | Question | Strongest evidence | Boundary |
 |---|---|---|
+| How much polynomial degree is needed for disjoint choices? | [Exact threshold and resolution proof](quartic/README.md) | A specific encoding with strict multiplication premises. [Source review](leads.md). |
+| Can nonlinear terms cancel across distant clauses? | [Charged ring](nonlinear/README.md) and [graph projection](nonlinear/projection.md) | Ring bound assumes the compact range. Graph projection has a separate analysis. |
+| Can extensions be found together with a proof? | [Mixed grammar](grammar/README.md) and [parity compiler](grammar/ER.md) | Linear on the stated families. General guard enumeration grows exponentially. |
+| Can unbounded treewidth fit the budget? | [Paired shared-parameter pass](paired/README.md) reaches 2n+8−23g | Explicit ordering and label identities are checked. |
+| Can loss be optimized with small residues? | [Signed Walsh lift](walsh/README.md), [Lean proof](../formal/WalshLoss.lean) | The local span and support caps may trigger full search. |
+| Can a fixed set of variables move? | [Sliding projection](connect/README.md) with a charged shift condition | Variables forgotten on successful runs never return. |
+| Can two registers extend the mask test? | [Six-name classes](dual/README.md) with a 2n+9 bound | A tail assignment or a witness on the first six names. |
 | How far can two word masks reach? | [General binary solver with a 2n+8 direct class](word/README.md), Lean semantics and differential tests | Compact literal streams with either a uniform-tail model or a contradiction in the first five names. |
 | Can a direct scan work on the original ASCII bytes? | [Charged SIMD listing with guarded subtraction](stream/README.md), paired kernels and Lean checks | Two direct conditions with size thresholds, plus an exact continuation. |
 | Are signed block identifications complete with exceptions? | [Constructive recursion](../formal/BlockSearch.lean) with pairs of clauses | The number and total size of exception branches need control. |
@@ -21,5 +28,5 @@ All operation counts use [MODEL.md](../MODEL.md) unless stated otherwise.
 | Can an affine change always shrink a tensor representation? | [Written rank bound](global/obstruction.md) on support covers | Requires explicit intermediates before all clauses have been processed. |
 | Do adaptive parity queries suffice with low-degree joint algebra? | [Proof and finite graph certificate](joint/flow.md) | Polynomial-calculus leaves. A specialized flow recognizer bypasses the bound. |
 
-See the [current checkpoint](../checkpoints/2026-12-12-word.md) for pending work.
+See the [current checkpoint](../checkpoints/2026-12-18-projection.md) for pending work.
 Finite tests and representation bounds do not resolve P versus NP.
