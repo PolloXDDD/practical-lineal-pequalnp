@@ -1,0 +1,9 @@
+'GuardedRing.gateLaw' does not depend on any axioms
+'GuardedRing.compose' does not depend on any axioms
+'GuardedRing.split' does not depend on any axioms
+'GuardedRing.pathLaw' does not depend on any axioms
+'GuardedRing.ringLaw' does not depend on any axioms
+'GuardedRing.squareLaw' does not depend on any axioms
+'GuardedRing.lightLaw' does not depend on any axioms
+'GuardedRing.checksum' does not depend on any axioms
+'GuardedRing.localRepair' does not depend on any axioms

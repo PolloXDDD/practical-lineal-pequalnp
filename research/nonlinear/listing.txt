@@ -1,0 +1,719 @@
+entry:
+    0  mov i 0
+    1  mov models 18446744073709551615
+    2  mov clause 0
+    3  bnz n next
+yes:
+    4  out 1
+    5  halt
+no:
+    6  out 0
+    7  halt
+escape:
+    8  jump build
+next:
+    9  read32 x i
+   10  add i i 4
+   11  bz x endclause
+   12  lt test x 12
+   13  bz test outside
+   14  shl target x 3
+   15  jumpreg target
+literal2:
+   16  or clause clause 12297829382473034410
+   17  read32 x i
+   18  add i i 4
+   19  bz x endclause
+   20  lt test x 12
+   21  bz test outside
+   22  shl target x 3
+   23  jumpreg target
+literal3:
+   24  or clause clause 6148914691236517205
+   25  read32 x i
+   26  add i i 4
+   27  bz x endclause
+   28  lt test x 12
+   29  bz test outside
+   30  shl target x 3
+   31  jumpreg target
+literal4:
+   32  or clause clause 14757395258967641292
+   33  read32 x i
+   34  add i i 4
+   35  bz x endclause
+   36  lt test x 12
+   37  bz test outside
+   38  shl target x 3
+   39  jumpreg target
+literal5:
+   40  or clause clause 3689348814741910323
+   41  read32 x i
+   42  add i i 4
+   43  bz x endclause
+   44  lt test x 12
+   45  bz test outside
+   46  shl target x 3
+   47  jumpreg target
+literal6:
+   48  or clause clause 17361641481138401520
+   49  read32 x i
+   50  add i i 4
+   51  bz x endclause
+   52  lt test x 12
+   53  bz test outside
+   54  shl target x 3
+   55  jumpreg target
+literal7:
+   56  or clause clause 1085102592571150095
+   57  read32 x i
+   58  add i i 4
+   59  bz x endclause
+   60  lt test x 12
+   61  bz test outside
+   62  shl target x 3
+   63  jumpreg target
+literal8:
+   64  or clause clause 18374966859414961920
+   65  read32 x i
+   66  add i i 4
+   67  bz x endclause
+   68  lt test x 12
+   69  bz test outside
+   70  shl target x 3
+   71  jumpreg target
+literal9:
+   72  or clause clause 71777214294589695
+   73  read32 x i
+   74  add i i 4
+   75  bz x endclause
+   76  lt test x 12
+   77  bz test outside
+   78  shl target x 3
+   79  jumpreg target
+literal10:
+   80  or clause clause 18446462603027742720
+   81  read32 x i
+   82  add i i 4
+   83  bz x endclause
+   84  lt test x 12
+   85  bz test outside
+   86  shl target x 3
+   87  jumpreg target
+literal11:
+   88  or clause clause 281470681808895
+   89  read32 x i
+   90  add i i 4
+   91  bz x endclause
+   92  lt test x 12
+   93  bz test outside
+   94  shl target x 3
+   95  jumpreg target
+outside:
+   96  and sign x 1
+   97  bnz sign negative
+   98  or clause clause 18446744073709486080
+   99  read32 x i
+  100  add i i 4
+  101  bz x endclause
+  102  lt test x 12
+  103  bz test outside
+  104  shl target x 3
+  105  jumpreg target
+negative:
+  106  or clause clause 18446744069414649855
+  107  read32 x i
+  108  add i i 4
+  109  bz x endclause
+  110  lt test x 12
+  111  bz test outside
+  112  shl target x 3
+  113  jumpreg target
+endclause:
+  114  and models models clause
+  115  bz models no
+  116  mov clause 0
+  117  lt test i n
+  118  bnz test next
+  119  and test models 4294967295
+  120  bnz test yes
+build:
+  121  mov i 0
+  122  mov end 0
+  123  mov k 0
+  124  mov zero 0
+  125  mov one 1
+  126  add root n n
+  127  mov free root
+  128  store free zero
+  129  add free free 1
+  130  store free zero
+  131  add free free 1
+  132  store free zero
+  133  add free free 1
+parse:
+  134  read32 x i
+  135  add i i 4
+  136  bz x put
+  137  mov node root
+  138  eq long x 1
+  139  bz long first
+  140  read32 x i
+  141  add i i 4
+first:
+  142  and sign x 1
+  143  sub x x sign
+limb:
+  144  shr more x 31
+  145  mov left 32
+trie:
+  146  and bit x 1
+  147  shr x x 1
+  148  add link node bit
+  149  load node link
+  150  bnz node known
+  151  mov node free
+  152  store link node
+  153  store free zero
+  154  add free free 1
+  155  store free zero
+  156  add free free 1
+  157  store free zero
+  158  add free free 1
+known:
+  159  sub left left 1
+  160  bnz left trie
+  161  and more more long
+  162  bz more terminal
+  163  read32 x i
+  164  add i i 4
+  165  jump limb
+terminal:
+  166  add link node 2
+  167  load id link
+  168  bnz id number
+  169  add k k 1
+  170  mov id k
+  171  store link id
+number:
+  172  shl x id 1
+  173  or x x sign
+put:
+  174  store end x
+  175  add end end 1
+  176  lt test i n
+  177  bnz test parse
+  178  mov table free
+  179  add link table 2
+  180  mov mask 12297829382473034410
+  181  store link mask
+  182  add link table 3
+  183  mov mask 6148914691236517205
+  184  store link mask
+  185  add link table 4
+  186  mov mask 14757395258967641292
+  187  store link mask
+  188  add link table 5
+  189  mov mask 3689348814741910323
+  190  store link mask
+  191  add link table 6
+  192  mov mask 17361641481138401520
+  193  store link mask
+  194  add link table 7
+  195  mov mask 1085102592571150095
+  196  store link mask
+  197  add link table 8
+  198  mov mask 18374966859414961920
+  199  store link mask
+  200  add link table 9
+  201  mov mask 71777214294589695
+  202  store link mask
+  203  add link table 10
+  204  mov mask 18446462603027742720
+  205  store link mask
+  206  add link table 11
+  207  mov mask 281470681808895
+  208  store link mask
+  209  mov depth 5
+node:
+  210  mov i 0
+  211  mov models 18446744073709551615
+  212  mov clause 0
+visit:
+  213  load x i
+  214  add i i 1
+  215  bz x delimiter
+  216  lt test x 12
+  217  bz test tail
+  218  add link table x
+  219  load mask link
+  220  or clause clause mask
+  221  jump visit
+tail:
+  222  shr id x 1
+  223  and sign x 1
+  224  lt test depth id
+  225  bnz test unknown
+  226  add link n id
+  227  load val link
+  228  eq test val sign
+  229  bnz test visit
+hit:
+  230  mov clause 18446744073709551615
+  231  jump visit
+unknown:
+  232  bz sign hit
+  233  or clause clause 18446744069414584320
+  234  jump visit
+delimiter:
+  235  and models models clause
+  236  bz models backtrack
+  237  mov clause 0
+  238  lt test i end
+  239  bnz test visit
+  240  and test models 4294967295
+  241  bnz test yes
+  242  add depth depth 1
+  243  add link n depth
+  244  store link zero
+  245  jump node
+backtrack:
+  246  eq test depth 5
+  247  bnz test no
+  248  add link n depth
+  249  load val link
+  250  bz val flip
+  251  sub depth depth 1
+  252  jump backtrack
+flip:
+  253  store link one
+  254  jump node
+ring:
+  255  and test n 255
+  256  bnz test entry
+  257  bz n yes
+  258  shr g n 8
+  259  lt test g 2
+  260  bnz test entry
+  261  mov zero 0
+  262  mov one 1
+  263  mov i 0
+clearlinear:
+  264  store i zero
+  265  add i i 1
+  266  lt test i g
+  267  bnz test clearlinear
+  268  mov i 0
+  269  mov wire 2
+  270  mov odd 0
+  271  mov bias 0
+  272  mov outptr g
+  273  add dst g g
+gate:
+  274  add right wire 8
+  275  add outptr outptr 1
+  276  lt test outptr dst
+  277  bnz test nowrap
+  278  mov right 2
+nowrap:
+  279  add rightN right 1
+  280  read32 left i
+  281  add i i 4
+  282  and sign left 1
+  283  add test wire sign
+  284  eq test left test
+  285  bz test entry
+  286  sub inv one sign
+  287  add leftN wire inv
+  288  bnz sign biasdone
+  289  sub bias one bias
+biasdone:
+  290  read32 word i
+  291  add i i 4
+  292  eq test word right
+  293  bz test entry
+  294  read32 linear i
+  295  add i i 4
+  296  and test linear 7
+  297  eq test test 6
+  298  bz test entry
+  299  shr addr linear 3
+  300  lt test addr g
+  301  bz test entry
+  302  add linearN linear 1
+  303  load old addr
+  304  sub odd odd old
+  305  sub new one old
+  306  add odd odd new
+  307  store addr new
+  308  read32 p i
+  309  add i i 4
+  310  read32 word i
+  311  add i i 4
+  312  bnz word entry
+  313  read32 word i
+  314  add i i 4
+  315  eq test word left
+  316  bz test entry
+  317  read32 word i
+  318  add i i 4
+  319  eq test word right
+  320  bz test entry
+  321  read32 word i
+  322  add i i 4
+  323  eq test word linear
+  324  bz test entry
+  325  read32 q i
+  326  add i i 4
+  327  read32 word i
+  328  add i i 4
+  329  bnz word entry
+  330  bz p entry
+  331  lt test p q
+  332  bz test entry
+  333  or test p q
+  334  and test test 3
+  335  bnz test entry
+  336  add pN p 1
+  337  add qN q 1
+  338  shr key p 2
+  339  shl key key 30
+  340  shr test q 2
+  341  or key key test
+  342  sub ptr outptr 1
+  343  store ptr key
+  344  read32 word i
+  345  add i i 4
+  346  eq test word leftN
+  347  bz test entry
+  348  read32 word i
+  349  add i i 4
+  350  eq test word right
+  351  bz test entry
+  352  read32 word i
+  353  add i i 4
+  354  eq test word linear
+  355  bz test entry
+  356  read32 word i
+  357  add i i 4
+  358  eq test word pN
+  359  bz test entry
+  360  read32 word i
+  361  add i i 4
+  362  eq test word qN
+  363  bz test entry
+  364  read32 word i
+  365  add i i 4
+  366  bnz word entry
+  367  read32 word i
+  368  add i i 4
+  369  eq test word leftN
+  370  bz test entry
+  371  read32 word i
+  372  add i i 4
+  373  eq test word right
+  374  bz test entry
+  375  read32 word i
+  376  add i i 4
+  377  eq test word linearN
+  378  bz test entry
+  379  read32 word i
+  380  add i i 4
+  381  eq test word p
+  382  bz test entry
+  383  read32 word i
+  384  add i i 4
+  385  bnz word entry
+  386  read32 word i
+  387  add i i 4
+  388  eq test word leftN
+  389  bz test entry
+  390  read32 word i
+  391  add i i 4
+  392  eq test word right
+  393  bz test entry
+  394  read32 word i
+  395  add i i 4
+  396  eq test word linearN
+  397  bz test entry
+  398  read32 word i
+  399  add i i 4
+  400  eq test word q
+  401  bz test entry
+  402  read32 word i
+  403  add i i 4
+  404  bnz word entry
+  405  read32 word i
+  406  add i i 4
+  407  eq test word left
+  408  bz test entry
+  409  read32 word i
+  410  add i i 4
+  411  eq test word right
+  412  bz test entry
+  413  read32 word i
+  414  add i i 4
+  415  eq test word linearN
+  416  bz test entry
+  417  read32 word i
+  418  add i i 4
+  419  eq test word pN
+  420  bz test entry
+  421  read32 word i
+  422  add i i 4
+  423  eq test word qN
+  424  bz test entry
+  425  read32 word i
+  426  add i i 4
+  427  bnz word entry
+  428  read32 word i
+  429  add i i 4
+  430  eq test word leftN
+  431  bz test entry
+  432  read32 word i
+  433  add i i 4
+  434  eq test word rightN
+  435  bz test entry
+  436  read32 word i
+  437  add i i 4
+  438  eq test word linear
+  439  bz test entry
+  440  read32 word i
+  441  add i i 4
+  442  eq test word p
+  443  bz test entry
+  444  read32 word i
+  445  add i i 4
+  446  bnz word entry
+  447  read32 word i
+  448  add i i 4
+  449  eq test word leftN
+  450  bz test entry
+  451  read32 word i
+  452  add i i 4
+  453  eq test word rightN
+  454  bz test entry
+  455  read32 word i
+  456  add i i 4
+  457  eq test word linear
+  458  bz test entry
+  459  read32 word i
+  460  add i i 4
+  461  eq test word q
+  462  bz test entry
+  463  read32 word i
+  464  add i i 4
+  465  bnz word entry
+  466  read32 word i
+  467  add i i 4
+  468  eq test word left
+  469  bz test entry
+  470  read32 word i
+  471  add i i 4
+  472  eq test word rightN
+  473  bz test entry
+  474  read32 word i
+  475  add i i 4
+  476  eq test word linear
+  477  bz test entry
+  478  read32 word i
+  479  add i i 4
+  480  eq test word pN
+  481  bz test entry
+  482  read32 word i
+  483  add i i 4
+  484  eq test word qN
+  485  bz test entry
+  486  read32 word i
+  487  add i i 4
+  488  bnz word entry
+  489  read32 word i
+  490  add i i 4
+  491  eq test word left
+  492  bz test entry
+  493  read32 word i
+  494  add i i 4
+  495  eq test word rightN
+  496  bz test entry
+  497  read32 word i
+  498  add i i 4
+  499  eq test word linearN
+  500  bz test entry
+  501  read32 word i
+  502  add i i 4
+  503  eq test word p
+  504  bz test entry
+  505  read32 word i
+  506  add i i 4
+  507  bnz word entry
+  508  read32 word i
+  509  add i i 4
+  510  eq test word left
+  511  bz test entry
+  512  read32 word i
+  513  add i i 4
+  514  eq test word rightN
+  515  bz test entry
+  516  read32 word i
+  517  add i i 4
+  518  eq test word linearN
+  519  bz test entry
+  520  read32 word i
+  521  add i i 4
+  522  eq test word q
+  523  bz test entry
+  524  read32 word i
+  525  add i i 4
+  526  bnz word entry
+  527  read32 word i
+  528  add i i 4
+  529  eq test word leftN
+  530  bz test entry
+  531  read32 word i
+  532  add i i 4
+  533  eq test word rightN
+  534  bz test entry
+  535  read32 word i
+  536  add i i 4
+  537  eq test word linearN
+  538  bz test entry
+  539  read32 word i
+  540  add i i 4
+  541  eq test word pN
+  542  bz test entry
+  543  read32 word i
+  544  add i i 4
+  545  eq test word qN
+  546  bz test entry
+  547  read32 word i
+  548  add i i 4
+  549  bnz word entry
+  550  add wire wire 8
+  551  lt test outptr dst
+  552  bnz test gate
+sort:
+  553  bz bias yes
+  554  bnz odd yes
+  555  mov src g
+  556  lt test g 4096
+  557  bz test radix
+  558  mov width 1
+mergepass:
+  559  mov l src
+  560  add last src g
+  561  mov outptr dst
+pair:
+  562  add mid l width
+  563  lt test mid last
+  564  bz test single
+  565  add end mid width
+  566  lt test end last
+  567  bnz test bounded
+  568  mov end last
+bounded:
+  569  mov j mid
+compare:
+  570  load a l
+  571  load b j
+  572  lt test a b
+  573  bnz test takeleft
+  574  store outptr b
+  575  add j j 1
+  576  add outptr outptr 1
+  577  lt test j end
+  578  bnz test compare
+  579  mov stop mid
+  580  jump copytail
+takeleft:
+  581  store outptr a
+  582  add l l 1
+  583  add outptr outptr 1
+  584  lt test l mid
+  585  bnz test compare
+  586  mov l j
+  587  mov stop end
+  588  jump copytail
+single:
+  589  mov end last
+  590  mov stop last
+copytail:
+  591  load a l
+  592  store outptr a
+  593  add outptr outptr 1
+  594  add l l 1
+  595  lt test l stop
+  596  bnz test copytail
+  597  mov l end
+  598  lt test l last
+  599  bnz test pair
+  600  mov tmp src
+  601  mov src dst
+  602  mov dst tmp
+  603  shl width width 1
+  604  lt test width g
+  605  bnz test mergepass
+  606  jump verify
+radix:
+  607  add bins g dst
+  608  add binend bins 1024
+  609  mov shift 0
+radixpass:
+  610  mov ptr bins
+initcount:
+  611  store ptr zero
+  612  add ptr ptr 1
+  613  lt test ptr binend
+  614  bnz test initcount
+  615  mov i src
+  616  add end src g
+countkeys:
+  617  load key i
+  618  shr addr key shift
+  619  and addr addr 1023
+  620  add addr bins addr
+  621  load val addr
+  622  add val val 1
+  623  store addr val
+  624  add i i 1
+  625  lt test i end
+  626  bnz test countkeys
+  627  mov ptr bins
+  628  mov pos dst
+prefix:
+  629  load val ptr
+  630  store ptr pos
+  631  add pos pos val
+  632  add ptr ptr 1
+  633  lt test ptr binend
+  634  bnz test prefix
+  635  mov i src
+scatter:
+  636  load key i
+  637  shr addr key shift
+  638  and addr addr 1023
+  639  add addr bins addr
+  640  load val addr
+  641  store val key
+  642  add val val 1
+  643  store addr val
+  644  add i i 1
+  645  lt test i end
+  646  bnz test scatter
+  647  mov tmp src
+  648  mov src dst
+  649  mov dst tmp
+  650  add shift shift 10
+  651  lt test shift 60
+  652  bnz test radixpass
+verify:
+  653  add end src g
+testpair:
+  654  load a src
+  655  add src src 1
+  656  load b src
+  657  eq test a b
+  658  bz test yes
+  659  add src src 1
+  660  lt test src end
+  661  bnz test testpair
+  662  jump no

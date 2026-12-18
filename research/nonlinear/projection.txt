@@ -1,0 +1,19 @@
+seed 248575 quick False
+domain true false
+one_parameter 120107 24
+XOR_constant_one 262 5250
+guard_partition 300 PASS
+edge 7 2
+path3 55 8
+triangle 339 4
+path4 409 32
+star 873 72
+cycle4 2393 8
+paw 5113 32
+diamond 60017 8
+complete4 1500617 8
+parallel 47 2
+two_parallel_blocks 36343 64
+path 100000 both outcomes
+total small cases 1732096
+PASS

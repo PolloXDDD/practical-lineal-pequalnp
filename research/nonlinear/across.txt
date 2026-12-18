@@ -1,0 +1,12 @@
+seed 74673
+edges [(0, 1)] SAT 123 UNSAT 77
+edges [(0, 1), (0, 1)] SAT 128 UNSAT 72
+edges [(0, 1), (1, 2)] SAT 129 UNSAT 71
+edges [(0, 1), (1, 2), (0, 1), (1, 2)] SAT 131 UNSAT 69
+edges [(0, 1), (1, 2), (2, 0)] SAT 123 UNSAT 77
+edges [(0, 1), (1, 2), (1, 3)] SAT 128 UNSAT 72
+edges [(0, 1), (1, 2), (1, 3), (0, 1), (1, 2), (1, 3)] SAT 133 UNSAT 67
+edges [(0, 1), (1, 2), (1, 3), (2, 4), (2, 5)] SAT 131 UNSAT 69
+edges [(0, 1), (1, 2), (2, 0), (2, 3), (3, 4), (4, 2)] SAT 131 UNSAT 69
+degree4 316 CNFs 2528 slices 1337 1191
+PASS

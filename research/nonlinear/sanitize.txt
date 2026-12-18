@@ -1,0 +1,9 @@
+seed 327947 slots 663 physical 25 liveness_iterations 3 peak_live 22
+domain recognized-SAT recognized-UNSAT other-SAT other-UNSAT digest
+small_rings 132 12 0 0 97775ea45d8af7f5c3fbe4a7891f13878ea1dc808a0fb529001a354c1d434295
+mutants 0 0 254 0 8ceace49b13aeb88e51032d23a5cf075c80a411a8b26de4c6c59e31c467da9cf
+rich_keys 2 2 0 0 2037a2f0d5aef0b019e2a70c931e4e176fa3e4c39f48f567f8805fa5cbd7cd9e
+controls 2 0 179 45 29994ecd6c8d26fe562547ef9040ca91d26b1bf0eca76bd18053942a1c8c6d20
+total 136 14 433 45 valid 628 invalid 12
+coverage 663 missing []
+PASS
