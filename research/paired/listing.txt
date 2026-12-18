@@ -1,0 +1,686 @@
+entry:
+    0  mov i 0
+    1  mov w 2
+    2  mov total 0
+    3  bz n yes
+pair:
+    4  add negw w 1
+    5  add z w 2
+    6  add negz z 1
+clause0:
+    7  eq test i n
+    8  bnz test build
+    9  read32 x i
+   10  add i i 4
+   11  eq test x w
+   12  bnz test w0_done
+   13  eq test x 1
+   14  bz test build
+   15  mov y w
+w0_chunks:
+   16  read32 x i
+   17  add i i 4
+   18  sub test x y
+   19  and test test 2147483647
+   20  bnz test build
+   21  shr y y 31
+   22  shr test x 31
+   23  bnz test w0_chunks
+   24  bnz y build
+w0_done:
+   25  read32 x i
+   26  add i i 4
+   27  eq test x z
+   28  bnz test z0_done
+   29  eq test x 1
+   30  bz test build
+   31  mov y z
+z0_chunks:
+   32  read32 x i
+   33  add i i 4
+   34  sub test x y
+   35  and test test 2147483647
+   36  bnz test build
+   37  shr y y 31
+   38  shr test x 31
+   39  bnz test z0_chunks
+   40  bnz y build
+z0_done:
+   41  read32 head i
+   42  add i i 4
+   43  bz head build
+   44  eq extended head 1
+   45  bz extended p0_head
+   46  read32 head i
+   47  add i i 4
+   48  mov saved i
+p0_tail:
+   49  read32 x i
+   50  add i i 4
+   51  shr test x 31
+   52  bnz test p0_tail
+p0_head:
+   53  and test head 2
+   54  bnz test build
+   55  and base head 4294967294
+   56  mov samehead head
+   57  and sign head 1
+   58  add total total sign
+   59  add fliphead base 1
+   60  sub fliphead fliphead sign
+   61  read32 x i
+   62  add i i 4
+   63  bnz x build
+clause1:
+   64  eq test i n
+   65  bnz test build
+   66  read32 x i
+   67  add i i 4
+   68  eq test x w
+   69  bnz test w1_done
+   70  eq test x 1
+   71  bz test build
+   72  mov y w
+w1_chunks:
+   73  read32 x i
+   74  add i i 4
+   75  sub test x y
+   76  and test test 2147483647
+   77  bnz test build
+   78  shr y y 31
+   79  shr test x 31
+   80  bnz test w1_chunks
+   81  bnz y build
+w1_done:
+   82  read32 x i
+   83  add i i 4
+   84  eq test x negz
+   85  bnz test z1_done
+   86  eq test x 1
+   87  bz test build
+   88  mov y negz
+z1_chunks:
+   89  read32 x i
+   90  add i i 4
+   91  sub test x y
+   92  and test test 2147483647
+   93  bnz test build
+   94  shr y y 31
+   95  shr test x 31
+   96  bnz test z1_chunks
+   97  bnz y build
+z1_done:
+   98  read32 head i
+   99  add i i 4
+  100  bz extended p1_head
+  101  eq test head 1
+  102  bz test build
+  103  read32 head i
+  104  add i i 4
+  105  mov ref saved
+p1_tail:
+  106  read32 x i
+  107  add i i 4
+  108  read32 old ref
+  109  add ref ref 4
+  110  eq test x old
+  111  bz test build
+  112  shr test x 31
+  113  bnz test p1_tail
+p1_head:
+  114  eq test head fliphead
+  115  bz test build
+  116  read32 x i
+  117  add i i 4
+  118  bnz x build
+clause2:
+  119  eq test i n
+  120  bnz test build
+  121  read32 x i
+  122  add i i 4
+  123  eq test x negw
+  124  bnz test w2_done
+  125  eq test x 1
+  126  bz test build
+  127  mov y negw
+w2_chunks:
+  128  read32 x i
+  129  add i i 4
+  130  sub test x y
+  131  and test test 2147483647
+  132  bnz test build
+  133  shr y y 31
+  134  shr test x 31
+  135  bnz test w2_chunks
+  136  bnz y build
+w2_done:
+  137  read32 x i
+  138  add i i 4
+  139  eq test x z
+  140  bnz test z2_done
+  141  eq test x 1
+  142  bz test build
+  143  mov y z
+z2_chunks:
+  144  read32 x i
+  145  add i i 4
+  146  sub test x y
+  147  and test test 2147483647
+  148  bnz test build
+  149  shr y y 31
+  150  shr test x 31
+  151  bnz test z2_chunks
+  152  bnz y build
+z2_done:
+  153  read32 head i
+  154  add i i 4
+  155  bz extended p2_head
+  156  eq test head 1
+  157  bz test build
+  158  read32 head i
+  159  add i i 4
+  160  mov ref saved
+p2_tail:
+  161  read32 x i
+  162  add i i 4
+  163  read32 old ref
+  164  add ref ref 4
+  165  eq test x old
+  166  bz test build
+  167  shr test x 31
+  168  bnz test p2_tail
+p2_head:
+  169  eq test head fliphead
+  170  bz test build
+  171  read32 x i
+  172  add i i 4
+  173  bnz x build
+clause3:
+  174  eq test i n
+  175  bnz test build
+  176  read32 x i
+  177  add i i 4
+  178  eq test x negw
+  179  bnz test w3_done
+  180  eq test x 1
+  181  bz test build
+  182  mov y negw
+w3_chunks:
+  183  read32 x i
+  184  add i i 4
+  185  sub test x y
+  186  and test test 2147483647
+  187  bnz test build
+  188  shr y y 31
+  189  shr test x 31
+  190  bnz test w3_chunks
+  191  bnz y build
+w3_done:
+  192  read32 x i
+  193  add i i 4
+  194  eq test x negz
+  195  bnz test z3_done
+  196  eq test x 1
+  197  bz test build
+  198  mov y negz
+z3_chunks:
+  199  read32 x i
+  200  add i i 4
+  201  sub test x y
+  202  and test test 2147483647
+  203  bnz test build
+  204  shr y y 31
+  205  shr test x 31
+  206  bnz test z3_chunks
+  207  bnz y build
+z3_done:
+  208  read32 head i
+  209  add i i 4
+  210  bz extended p3_head
+  211  eq test head 1
+  212  bz test build
+  213  read32 head i
+  214  add i i 4
+  215  mov ref saved
+p3_tail:
+  216  read32 x i
+  217  add i i 4
+  218  read32 old ref
+  219  add ref ref 4
+  220  eq test x old
+  221  bz test build
+  222  shr test x 31
+  223  bnz test p3_tail
+p3_head:
+  224  eq test head samehead
+  225  bz test build
+  226  read32 x i
+  227  add i i 4
+  228  bnz x build
+clause4:
+  229  eq test i n
+  230  bnz test build
+  231  add z z 4
+  232  read32 x i
+  233  add i i 4
+  234  eq test x w
+  235  bnz test w4_done
+  236  eq test x 1
+  237  bz test build
+  238  mov y w
+w4_chunks:
+  239  read32 x i
+  240  add i i 4
+  241  sub test x y
+  242  and test test 2147483647
+  243  bnz test build
+  244  shr y y 31
+  245  shr test x 31
+  246  bnz test w4_chunks
+  247  bnz y build
+w4_done:
+  248  read32 x i
+  249  add i i 4
+  250  eq test x 4
+  251  bnz test wrap
+  252  eq test x z
+  253  bnz test z4_done
+  254  eq test x 1
+  255  bz test build
+  256  mov y z
+z4_chunks:
+  257  read32 x i
+  258  add i i 4
+  259  sub test x y
+  260  and test test 2147483647
+  261  bnz test build
+  262  shr y y 31
+  263  shr test x 31
+  264  bnz test z4_chunks
+  265  bnz y build
+z4_done:
+  266  add negz z 1
+  267  read32 head i
+  268  add i i 4
+  269  bz extended p4_head
+  270  eq test head 1
+  271  bz test build
+  272  read32 head i
+  273  add i i 4
+  274  mov ref saved
+p4_tail:
+  275  read32 x i
+  276  add i i 4
+  277  read32 old ref
+  278  add ref ref 4
+  279  eq test x old
+  280  bz test build
+  281  shr test x 31
+  282  bnz test p4_tail
+p4_head:
+  283  and test head 4294967294
+  284  eq test test base
+  285  bz test build
+  286  mov samehead head
+  287  and sign head 1
+  288  add total total sign
+  289  add fliphead base 1
+  290  sub fliphead fliphead sign
+  291  read32 x i
+  292  add i i 4
+  293  bnz x build
+clause5:
+  294  eq test i n
+  295  bnz test build
+  296  read32 x i
+  297  add i i 4
+  298  eq test x w
+  299  bnz test w5_done
+  300  eq test x 1
+  301  bz test build
+  302  mov y w
+w5_chunks:
+  303  read32 x i
+  304  add i i 4
+  305  sub test x y
+  306  and test test 2147483647
+  307  bnz test build
+  308  shr y y 31
+  309  shr test x 31
+  310  bnz test w5_chunks
+  311  bnz y build
+w5_done:
+  312  read32 x i
+  313  add i i 4
+  314  eq test x negz
+  315  bnz test z5_done
+  316  eq test x 1
+  317  bz test build
+  318  mov y negz
+z5_chunks:
+  319  read32 x i
+  320  add i i 4
+  321  sub test x y
+  322  and test test 2147483647
+  323  bnz test build
+  324  shr y y 31
+  325  shr test x 31
+  326  bnz test z5_chunks
+  327  bnz y build
+z5_done:
+  328  read32 head i
+  329  add i i 4
+  330  bz extended p5_head
+  331  eq test head 1
+  332  bz test build
+  333  read32 head i
+  334  add i i 4
+  335  mov ref saved
+p5_tail:
+  336  read32 x i
+  337  add i i 4
+  338  read32 old ref
+  339  add ref ref 4
+  340  eq test x old
+  341  bz test build
+  342  shr test x 31
+  343  bnz test p5_tail
+p5_head:
+  344  eq test head fliphead
+  345  bz test build
+  346  read32 x i
+  347  add i i 4
+  348  bnz x build
+clause6:
+  349  eq test i n
+  350  bnz test build
+  351  read32 x i
+  352  add i i 4
+  353  eq test x negw
+  354  bnz test w6_done
+  355  eq test x 1
+  356  bz test build
+  357  mov y negw
+w6_chunks:
+  358  read32 x i
+  359  add i i 4
+  360  sub test x y
+  361  and test test 2147483647
+  362  bnz test build
+  363  shr y y 31
+  364  shr test x 31
+  365  bnz test w6_chunks
+  366  bnz y build
+w6_done:
+  367  read32 x i
+  368  add i i 4
+  369  eq test x z
+  370  bnz test z6_done
+  371  eq test x 1
+  372  bz test build
+  373  mov y z
+z6_chunks:
+  374  read32 x i
+  375  add i i 4
+  376  sub test x y
+  377  and test test 2147483647
+  378  bnz test build
+  379  shr y y 31
+  380  shr test x 31
+  381  bnz test z6_chunks
+  382  bnz y build
+z6_done:
+  383  read32 head i
+  384  add i i 4
+  385  bz extended p6_head
+  386  eq test head 1
+  387  bz test build
+  388  read32 head i
+  389  add i i 4
+  390  mov ref saved
+p6_tail:
+  391  read32 x i
+  392  add i i 4
+  393  read32 old ref
+  394  add ref ref 4
+  395  eq test x old
+  396  bz test build
+  397  shr test x 31
+  398  bnz test p6_tail
+p6_head:
+  399  eq test head fliphead
+  400  bz test build
+  401  read32 x i
+  402  add i i 4
+  403  bnz x build
+clause7:
+  404  eq test i n
+  405  bnz test build
+  406  read32 x i
+  407  add i i 4
+  408  eq test x negw
+  409  bnz test w7_done
+  410  eq test x 1
+  411  bz test build
+  412  mov y negw
+w7_chunks:
+  413  read32 x i
+  414  add i i 4
+  415  sub test x y
+  416  and test test 2147483647
+  417  bnz test build
+  418  shr y y 31
+  419  shr test x 31
+  420  bnz test w7_chunks
+  421  bnz y build
+w7_done:
+  422  read32 x i
+  423  add i i 4
+  424  eq test x negz
+  425  bnz test z7_done
+  426  eq test x 1
+  427  bz test build
+  428  mov y negz
+z7_chunks:
+  429  read32 x i
+  430  add i i 4
+  431  sub test x y
+  432  and test test 2147483647
+  433  bnz test build
+  434  shr y y 31
+  435  shr test x 31
+  436  bnz test z7_chunks
+  437  bnz y build
+z7_done:
+  438  read32 head i
+  439  add i i 4
+  440  bz extended p7_head
+  441  eq test head 1
+  442  bz test build
+  443  read32 head i
+  444  add i i 4
+  445  mov ref saved
+p7_tail:
+  446  read32 x i
+  447  add i i 4
+  448  read32 old ref
+  449  add ref ref 4
+  450  eq test x old
+  451  bz test build
+  452  shr test x 31
+  453  bnz test p7_tail
+p7_head:
+  454  eq test head samehead
+  455  bz test build
+  456  read32 x i
+  457  add i i 4
+  458  bnz x build
+  459  eq test z 4
+  460  bnz test finish
+  461  add w w 4
+  462  jump pair
+wrap:
+  463  mov z 4
+  464  jump z4_done
+finish:
+  465  eq test i n
+  466  bz test build
+  467  and test total 1
+  468  bnz test no
+yes:
+  469  out 1
+  470  halt
+no:
+  471  out 0
+  472  halt
+build:
+  473  mov i 0
+  474  mov end 0
+  475  mov k 0
+  476  mov zero 0
+  477  mov one 1
+  478  add root n n
+  479  mov free root
+  480  store free zero
+  481  add free free 1
+  482  store free zero
+  483  add free free 1
+  484  store free zero
+  485  add free free 1
+parse:
+  486  read32 x i
+  487  add i i 4
+  488  bz x put
+  489  mov node root
+  490  eq long x 1
+  491  bz long first
+  492  read32 x i
+  493  add i i 4
+first:
+  494  and sign x 1
+  495  sub x x sign
+limb:
+  496  shr more x 31
+  497  mov left 32
+trie:
+  498  and bit x 1
+  499  shr x x 1
+  500  add link node bit
+  501  load node link
+  502  bnz node known
+  503  mov node free
+  504  store link node
+  505  store free zero
+  506  add free free 1
+  507  store free zero
+  508  add free free 1
+  509  store free zero
+  510  add free free 1
+known:
+  511  sub left left 1
+  512  bnz left trie
+  513  and more more long
+  514  bz more terminal
+  515  read32 x i
+  516  add i i 4
+  517  jump limb
+terminal:
+  518  add link node 2
+  519  load id link
+  520  bnz id number
+  521  add k k 1
+  522  mov id k
+  523  store link id
+number:
+  524  shl x id 1
+  525  or x x sign
+put:
+  526  store end x
+  527  add end end 1
+  528  lt test i n
+  529  bnz test parse
+  530  mov table free
+  531  add link table 2
+  532  mov mask 12297829382473034410
+  533  store link mask
+  534  add link table 3
+  535  mov mask 6148914691236517205
+  536  store link mask
+  537  add link table 4
+  538  mov mask 14757395258967641292
+  539  store link mask
+  540  add link table 5
+  541  mov mask 3689348814741910323
+  542  store link mask
+  543  add link table 6
+  544  mov mask 17361641481138401520
+  545  store link mask
+  546  add link table 7
+  547  mov mask 1085102592571150095
+  548  store link mask
+  549  add link table 8
+  550  mov mask 18374966859414961920
+  551  store link mask
+  552  add link table 9
+  553  mov mask 71777214294589695
+  554  store link mask
+  555  add link table 10
+  556  mov mask 18446462603027742720
+  557  store link mask
+  558  add link table 11
+  559  mov mask 281470681808895
+  560  store link mask
+  561  mov depth 5
+node:
+  562  mov i 0
+  563  mov models 18446744073709551615
+  564  mov clause 0
+visit:
+  565  load x i
+  566  add i i 1
+  567  bz x delimiter
+  568  lt test x 12
+  569  bz test tail
+  570  add link table x
+  571  load mask link
+  572  or clause clause mask
+  573  jump visit
+tail:
+  574  shr id x 1
+  575  and sign x 1
+  576  lt test depth id
+  577  bnz test unknown
+  578  add link n id
+  579  load val link
+  580  eq test val sign
+  581  bnz test visit
+hit:
+  582  mov clause 18446744073709551615
+  583  jump visit
+unknown:
+  584  bz sign hit
+  585  or clause clause 18446744069414584320
+  586  jump visit
+delimiter:
+  587  and models models clause
+  588  bz models backtrack
+  589  mov clause 0
+  590  lt test i end
+  591  bnz test visit
+  592  and test models 4294967295
+  593  bnz test yes
+  594  add depth depth 1
+  595  add link n depth
+  596  store link zero
+  597  jump node
+backtrack:
+  598  eq test depth 5
+  599  bnz test no
+  600  add link n depth
+  601  load val link
+  602  bz val flip
+  603  sub depth depth 1
+  604  jump backtrack
+flip:
+  605  store link one
+  606  jump node

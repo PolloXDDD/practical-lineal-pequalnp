@@ -1,0 +1,22 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Paired.andT' does not depend on any axioms
+'Paired.orT' does not depend on any axioms
+'Paired.hits' does not depend on any axioms
+'Paired.passed' does not depend on any axioms
+'Paired.table' does not depend on any axioms
+'Paired.putPass' does not depend on any axioms
+'Paired.pairPass' does not depend on any axioms
+'Paired.cancel' does not depend on any axioms
+'Paired.necessity' does not depend on any axioms
+'Paired.indexW' does not depend on any axioms
+'Paired.indexZ' does not depend on any axioms
+'Paired.witnessW' does not depend on any axioms
+'Paired.witnessZ' does not depend on any axioms
+'Paired.choice' does not depend on any axioms
+'Paired.suffixPass' does not depend on any axioms
+'Paired.correct' does not depend on any axioms
+'Paired.projected' does not depend on any axioms
+'Paired.assoc' does not depend on any axioms
+'Paired.sumMul' does not depend on any axioms
+'Paired.directBound' does not depend on any axioms
+PASS 20
