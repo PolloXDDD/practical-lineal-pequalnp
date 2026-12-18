@@ -28,3 +28,6 @@ Next: quantify residual size on controlled instances with hidden block assignmen
 projection that preserves full forbidden fibers instead of dropping factors.
 The normalized controls include padded even and odd cycles and a work bound
 on repeated projection.
+
+[Raw DIMACS controls](RAW-DIMACS.md) now recover the lifted cyclic test
+without supplied blocks and show an irreducible pair of parity-ring families.
