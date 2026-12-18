@@ -21,3 +21,10 @@ Run `python3 research/sparse-exclusions/check.py` from the repository root. Seed
 The negative-table counting principle is related to [Making Simple Tabular Reduction Work on Negative Table Constraints](https://cdn.aaai.org/ojs/8519/8519-13-12047-1-2-20201228.pdf); tree propagation and width-based backtrack-free reasoning have [classical antecedents](https://www.cs.cmu.edu/~arielpro/mfai_papers/jacm82.pdf). This note records an adaptation to this project, not a priority claim.
 
 Next: quantify residual size on controlled instances with hidden block assignments and planted small or large cores; include scrambled clauses, duplicates and both decisions. Then assess a deterministic normalization path and budget before any end-to-end bound is claimed.
+
+## Follow-up
+
+[Private blocks and a cyclic 2-SAT residual](LEAF-CORE.md) adds an exact
+projection that preserves full forbidden fibers instead of dropping factors.
+The normalized controls include padded even and odd cycles and a work bound
+on repeated projection.
