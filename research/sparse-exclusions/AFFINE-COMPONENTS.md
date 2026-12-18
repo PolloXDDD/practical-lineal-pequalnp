@@ -57,3 +57,5 @@ entries and leaves no Gaussian row XORs, versus 2,047 without the pass.
 Both the consistent and single-flip variants reduce to a parity check,
 and neither private-leaf projection nor 2-SAT decides them first.
 The old XOR count is not a wall-clock speed measurement.
+
+[Row-overlap contraction](AFFINE-OVERLAP.md) handles a degree-four test family that survives this pass intact.
