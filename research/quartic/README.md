@@ -12,8 +12,11 @@ below is exactly **seven**. A tree-like resolution proof uses 340 resolution
 steps. With just one forbidden tuple missing, the assignment supported
 on that tuple satisfies the whole formula.
 
-This is a written theorem and executable check. It concerns a specific
-representation of input constraints. We make no priority claim.
+The degree theorem has a written proof and an executable check.
+[Lean proofs](../productlean/README.md) cover the ordinary CNF decision,
+the subcube obstruction and a support invariant with explicit hypotheses.
+The full normal-form correspondence and constructive polynomial degree
+upper bound remain to be formalized. We make no priority claim.
 
 ## An exact degree formula
 
