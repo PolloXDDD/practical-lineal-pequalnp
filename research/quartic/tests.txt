@@ -1,0 +1,14 @@
+case.cnf 4092 9d851f816b0386dd49b059b1fba20b2e163d56a01c0839ff42238a84b995ed9d
+case.json 6688 141d32534af189edfe3f5d5ba328d71d4b41964090fdff5d94cdb82d3601145d
+case.res 3438 bf911c29e09aa89907d4dd2d643082805df3a9dee045d01ad495705f65b57132
+distinct supports 260 local comparisons 4160
+UNSAT assignments checked 65536 single deletions SAT 260
+resolution Cost(leaves=341, resolutions=340, peak=5, width=6, symbols=2786, visits=2616)
+calculus derivation {'input': 260, 'multiply': 738, 'combine': 850, 'max_degree': 7, 'max_terms': 16}
+degree 4 unit False basis at stop 2316 products 4096
+degree 5 unit False basis at stop 12860 products 37056
+degree 6 unit False basis at stop 50924 products 205760
+degree 7 unit True basis at stop 169677 products 947408
+ordered compositions to size 9 511 proof pairs 6ecd3baa7d45c76987d6a53446b61d55fd2a58c6773abb465ab0db517d21fdac
+unordered profiles to size 8 66 threshold pairs d0c51532206fc0a04c042db5712e8e1db78cc906b59886ab5c320e2fb4d2689f
+PASS
