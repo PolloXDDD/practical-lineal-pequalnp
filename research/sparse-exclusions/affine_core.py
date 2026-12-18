@@ -7,6 +7,8 @@ from collections import Counter
 from itertools import product
 from random import Random
 
+from affine_components import project_low_degree
+
 
 def mask(row):
     return sum(v << i for i, v in enumerate(row))
@@ -52,33 +54,49 @@ def affine_rows(arity, rows):
             for p in range(arity) if p not in basis]
 
 
-def solve_affine(factors, meter=None):
-    """Decide an all-affine normalized component using sparse GF(2) rows."""
-    if meter is None:
-        meter = Counter()
-    pivots = {}
+def factor_equations(factors):
     for scope, rows in factors:
         equations = affine_rows(len(scope), rows)
         if equations is None:
-            return None
+            yield None
+            return
         for bits, rhs in equations:
-            row = {x for i, x in enumerate(scope) if (bits >> i) & 1}
-            meter["equations"] += 1
-            while row:
-                meter["max_width"] = max(meter["max_width"], len(row))
-                p = max(row)
-                if p not in pivots:
-                    pivots[p] = row, rhs
-                    break
-                older, other_rhs = pivots[p]
-                meter["xors"] += 1
-                meter["support_touches"] += len(row) + len(older)
-                row ^= older
-                rhs ^= other_rhs
-            else:
-                if rhs:
-                    return False
-    return True
+            yield {x for i, x in enumerate(scope) if (bits >> i) & 1}, rhs
+
+
+def solve_affine(factors, meter=None, *, project=False):
+    """Decide an all-affine normalized component using sparse GF(2) rows."""
+    if meter is None:
+        meter = Counter()
+    equations = factor_equations(factors)
+    partial = False
+    if project:
+        batch = list(equations)
+        if batch and batch[-1] is None:
+            batch.pop()
+            partial = True
+        equations = project_low_degree(batch, meter)
+    pivots = {}
+    for equation in equations:
+        if equation is None:
+            return None
+        row, rhs = equation
+        meter["equations"] += 1
+        while row:
+            meter["max_width"] = max(meter["max_width"], len(row))
+            p = max(row)
+            if p not in pivots:
+                pivots[p] = row, rhs
+                break
+            older, other_rhs = pivots[p]
+            meter["xors"] += 1
+            meter["support_touches"] += len(row) + len(older)
+            row ^= older
+            rhs ^= other_rhs
+        else:
+            if rhs:
+                return False
+    return None if partial else True
 
 
 def check():
@@ -115,7 +133,8 @@ def check():
             bad = [a for a in product((0, 1), repeat=len(scope))
                    if sum(v*c for v, c in zip(a, lhs)) % 2 != rhs]
             raw.append((scope, bad + bad[:1]))
-        assert solve_affine(raw) == brute([1]*n, raw)
+        truth = brute([1]*n, raw)
+        assert solve_affine(raw) == solve_affine(raw, project=True) == truth
     print(f"256 ternary relations checked, {affine_count} affine incl. empty; 2048 networks vs brute force")
     for n in (6, 12, 96, 1536):
         for flip in (False, True):

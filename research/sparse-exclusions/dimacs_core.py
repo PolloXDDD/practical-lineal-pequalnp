@@ -65,7 +65,7 @@ def decide(raw):
     answer = two_sat_core(width, residual)
     if answer is not None:
         return answer
-    answer = solve_affine(residual)
+    answer = solve_affine(residual, project=True)
     return solve(width, residual, fibers=True) if answer is None else answer
 
 

@@ -52,3 +52,5 @@ publish concrete growth examples before pricing a full algorithm.
 
 [An exact order-pair counterexample](AFFINE-ORDER.md) shows quadratic
 row reductions even when every support stays at width three.
+
+The raw adapter now applies a [graph projection of columns with degree at most two](AFFINE-COMPONENTS.md) before sparse elimination.

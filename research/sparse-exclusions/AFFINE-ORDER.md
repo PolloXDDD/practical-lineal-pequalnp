@@ -53,3 +53,6 @@ rows (the UNSAT twin adds one minus sign and has identical XOR counts):
 
 A unit-priority pass is a natural next candidate, but this comparison
 does not address what happens after all units are exhausted.
+
+These meter readings use the original no-prepass elimination path.
+The current raw adapter also applies [component projection](AFFINE-COMPONENTS.md).
