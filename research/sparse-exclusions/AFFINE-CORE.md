@@ -49,3 +49,6 @@ pivot supports can grow. The density gate controls only local tuple
 recognition, not elimination fill-in or raw-byte cost. A next experiment
 should compare factor and variable orderings on the same sparse system and
 publish concrete growth examples before pricing a full algorithm.
+
+[An exact order-pair counterexample](AFFINE-ORDER.md) shows quadratic
+row reductions even when every support stays at width three.
